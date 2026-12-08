@@ -59,6 +59,7 @@ input:disabled{background:var(--row);color:var(--mute)}
 .prev{background:var(--row);border-left:3px solid var(--accent);border-radius:4px;padding:10px 14px;font-size:14px;margin-top:10px}
 .prev b{font-weight:500}
 .rows{border-top:1px solid var(--line);margin:0 -24px -24px}
+.rhint{display:block;margin-top:3px;font-size:13px;color:var(--mute)}
 .rows .r{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}
 .rows .r:nth-child(odd){background:var(--row)}
 .rows .r:last-child{border-bottom:0;border-radius:0 0 8px 8px}
@@ -72,6 +73,9 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--row);border:1px 
 .to>span:first-child{width:72px;color:var(--mute)}
 .to code{font:500 14px ui-monospace,Consolas,monospace;background:var(--pill);padding:5px 10px;border-radius:6px}
 .to .btn{padding:6px 12px;font-size:14px}
+.subjrow{align-items:flex-start}.subjrow>span:first-child{padding-top:2px}
+.subjw{flex:1;min-width:220px}.subjhint{margin:0 0 6px;font-size:14px;color:var(--mute);line-height:1.45}
+.subjline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .ok{color:var(--accent);font-size:14px;font-weight:500}
 .steps{margin:0 0 16px;padding-left:20px}
 footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
@@ -133,7 +137,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
     <h2 data-t="s5"></h2><p class="sub" data-t="s5sub"></p>
     <div class="rows">
       <div class="r"><span data-t="i1"></span><span class="pill on" data-t="p1"></span></div>
-      <div class="r"><span data-t="i2"></span><span class="pill" data-t="p2"></span></div>
+      <div class="r"><span><span data-t="i2"></span><small class="rhint" data-t="i2h"></small></span><span class="pill" data-t="p2"></span></div>
       <div class="r"><span data-t="i3"></span><span class="pill" data-t="p3"></span></div>
       <div class="r"><span data-t="i4"></span><span class="pill on" data-t="p4"></span></div>
     </div>
@@ -144,7 +148,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
     <ol class="steps"><li data-t="st1"></li><li data-t="st2"></li><li data-t="st3"></li></ol>
     <div class="errs" id="errs" hidden></div>
     <div class="to"><span data-t="komu"></span> <code>office365@partners.cz</code> <button type="button" class="btn" id="cpTo" data-t="cpTo"></button></div>
-    <div class="to"><span data-t="predmet"></span> <code id="subj"></code> <button type="button" class="btn" id="cpSubj" data-t="cpSubj"></button></div>
+    <div class="to subjrow"><span data-t="predmet"></span><div class="subjw"><p class="subjhint" data-t="subjHint"></p><div class="subjline"><code id="subj"></code> <button type="button" class="btn" id="cpSubj" data-t="cpSubj"></button></div></div></div>
     <pre id="txt" tabindex="0"></pre>
     <div class="acts"><button type="button" class="btn primary" id="cpTxt" data-t="cpTxt"></button><button type="button" class="btn" id="mail" data-t="mail"></button><span class="ok" id="okMsg" role="status"></span></div>
   </section>
@@ -163,13 +167,13 @@ cs: {
  prevName: 'Název pobočky', prevRoom: 'Místnost se v Outlooku zobrazí jako', prevEmpty: 'Vyplňte město a ulici, ukážeme vám, jak se budou místnosti jmenovat.',
  s3: 'Místnosti', s3sub: 'Názvy si vymyslete sami – krátké a srozumitelné, např. Velká zasedačka, Sydney, 2. patro.', roomName: 'Název místnosti', kap: 'Kapacita', kapPh: 'nepovinné', addRoom: '+ Přidat místnost', remove: 'Odebrat místnost',
  kapHint: 'Kapacita je jen informativní – zobrazí se u místnosti, ale systém počet lidí nehlídá.',
- s4: 'Správa a rezervace', s4sub: 'Kdo se o místnosti stará a jak se potvrzují rezervace.', spravci: 'Správci místností (e-maily)', spravciHint: 'Správci vidí kalendář místností ve svém Outlooku a mohou rezervace upravovat. Více e-mailů oddělte čárkou nebo novým řádkem.',
+ s4: 'Správa a rezervace', s4sub: 'Kdo se o místnosti stará a jak se potvrzují rezervace.', spravci: 'Správci místností (e-maily)', spravciHint: 'Správci mohou upravovat a rušit rezervace místností. Jak přidat místnost, najdete v návodu na wiki. Více e-mailů oddělte čárkou nebo novým řádkem.',
  schval: 'Potvrzování rezervací', auto: 'Automaticky', autoHint: 'Volný termín se potvrdí hned, obsazený se odmítne.', rucne: 'Ručně – schvalují správci', rucneHint: 'Každou rezervaci musí potvrdit některý ze správců.',
  maxh: 'Nejdelší možná schůzka (hodiny)', maxhHint: 'Nevyplněno = 72 hodin.', pozn: 'Poznámka',
  s5: 'Nastavujeme jednotně pro všechny', s5sub: 'Tyto věci nevyplňujete – platí pro všechny místnosti v síti.',
- i1: 'Kdo si může místnost rezervovat', p1: 'Kdokoli z firmy', i2: 'Co ostatní uvidí v kalendáři místnosti', p2: 'Kdo rezervoval', i3: 'Kdo vidí podrobnosti pozvánky', p3: 'Jen pozvaní', i4: 'Opakované schůzky', p4: 'Povoleno', brand: 'Zasedací místnosti',
+ i1: 'Kdo si může místnost rezervovat', p1: 'Kdokoli z firmy', i2: 'Co ostatní uvidí v kalendáři místnosti', p2: 'Kdo rezervoval', i2h: 'Jak přidat místnost, najdete na wiki.', i3: 'Kdo vidí podrobnosti pozvánky', p3: 'Jen pozvaní', i4: 'Opakované schůzky', p4: 'Povoleno', brand: 'Zasedací místnosti',
  s6: 'Odeslání', st1: 'Zkontrolujte text níže.', st2: 'Klikněte na Kopírovat text a vložte ho do nového e-mailu (nebo použijte Otevřít v Outlooku).', st3: 'Pošlete e-mail na adresu níže.',
- komu: 'Komu:', predmet: 'Předmět:', cpTo: 'Kopírovat adresu', cpSubj: 'Kopírovat předmět', cpTxt: 'Kopírovat text', mail: 'Otevřít v Outlooku', copied: 'Zkopírováno', mailLong: 'Text je dlouhý – vložte ho do e-mailu ručně (už je zkopírovaný).',
+ komu: 'Komu:', predmet: 'Předmět:', subjHint: 'Pokud jste nás už kontaktovali, pokračujte prosím v původním e-mailovém vlákně. V případě nové žádosti klidně zkopírujte tento předmět:', cpTo: 'Kopírovat adresu', cpSubj: 'Kopírovat předmět', cpTxt: 'Kopírovat text', mail: 'Otevřít v Outlooku', copied: 'Zkopírováno', mailLong: 'Text je dlouhý – vložte ho do e-mailu ručně (už je zkopírovaný).',
  errHead: 'Ještě doplňte:', eName: 'jméno a příjmení', eMail: 'platný pracovní e-mail', eMesto: 'město', eUlice: 'ulici a číslo', eNazev: 'vlastní název pobočky (nebo zrušte zaškrtnutí)', eRoom: 'aspoň jednu místnost', eDup: 'dvě místnosti mají stejný název', eSpr: 'aspoň jednoho správce – při ručním schvalování', eBad: 'neplatný e-mail správce: ', eMax: 'nejdelší schůzku jako celé číslo hodin',
  unknownObec: 'Obec nenacházíme v seznamu obcí ČR a SR – zkontrolujte název.', subj: 'Žádost o zasedací místnosti – ',
  foot: 'Formulář nic neukládá ani neodesílá – vše zůstává jen ve vašem prohlížeči, dokud text sami nepošlete e-mailem.'
@@ -182,13 +186,13 @@ sk: {
  prevName: 'Názov pobočky', prevRoom: 'Miestnosť sa v Outlooku zobrazí ako', prevEmpty: 'Vyplňte mesto a ulicu, ukážeme vám, ako sa budú miestnosti volať.',
  s3: 'Miestnosti', s3sub: 'Názvy si vymyslite sami – krátke a zrozumiteľné, napr. Veľká zasadačka, Sydney, 2. poschodie.', roomName: 'Názov miestnosti', kap: 'Kapacita', kapPh: 'nepovinné', addRoom: '+ Pridať miestnosť', remove: 'Odobrať miestnosť',
  kapHint: 'Kapacita je len informatívna – zobrazí sa pri miestnosti, ale systém počet ľudí nestráži.',
- s4: 'Správa a rezervácie', s4sub: 'Kto sa o miestnosti stará a ako sa potvrdzujú rezervácie.', spravci: 'Správcovia miestností (e-maily)', spravciHint: 'Správcovia vidia kalendár miestností vo svojom Outlooku a môžu rezervácie upravovať. Viac e-mailov oddeľte čiarkou alebo novým riadkom.',
+ s4: 'Správa a rezervácie', s4sub: 'Kto sa o miestnosti stará a ako sa potvrdzujú rezervácie.', spravci: 'Správcovia miestností (e-maily)', spravciHint: 'Správcovia môžu upravovať a rušiť rezervácie miestností. Ako pridať miestnosť, nájdete v návode na wiki. Viac e-mailov oddeľte čiarkou alebo novým riadkom.',
  schval: 'Potvrdzovanie rezervácií', auto: 'Automaticky', autoHint: 'Voľný termín sa potvrdí hneď, obsadený sa odmietne.', rucne: 'Ručne – schvaľujú správcovia', rucneHint: 'Každú rezerváciu musí potvrdiť niektorý zo správcov.',
  maxh: 'Najdlhšia možná schôdzka (hodiny)', maxhHint: 'Nevyplnené = 72 hodín.', pozn: 'Poznámka',
  s5: 'Nastavujeme jednotne pre všetkých', s5sub: 'Tieto veci nevypĺňate – platia pre všetky miestnosti v sieti.',
- i1: 'Kto si môže miestnosť rezervovať', p1: 'Ktokoľvek z firmy', i2: 'Čo ostatní uvidia v kalendári miestnosti', p2: 'Kto rezervoval', i3: 'Kto vidí podrobnosti pozvánky', p3: 'Len pozvaní', i4: 'Opakované schôdzky', p4: 'Povolené', brand: 'Zasadacie miestnosti',
+ i1: 'Kto si môže miestnosť rezervovať', p1: 'Ktokoľvek z firmy', i2: 'Čo ostatní uvidia v kalendári miestnosti', p2: 'Kto rezervoval', i2h: 'Ako pridať miestnosť, nájdete na wiki.', i3: 'Kto vidí podrobnosti pozvánky', p3: 'Len pozvaní', i4: 'Opakované schôdzky', p4: 'Povolené', brand: 'Zasadacie miestnosti',
  s6: 'Odoslanie', st1: 'Skontrolujte text nižšie.', st2: 'Kliknite na Kopírovať text a vložte ho do nového e-mailu (alebo použite Otvoriť v Outlooku).', st3: 'Pošlite e-mail na adresu nižšie.',
- komu: 'Komu:', predmet: 'Predmet:', cpTo: 'Kopírovať adresu', cpSubj: 'Kopírovať predmet', cpTxt: 'Kopírovať text', mail: 'Otvoriť v Outlooku', copied: 'Skopírované', mailLong: 'Text je dlhý – vložte ho do e-mailu ručne (už je skopírovaný).',
+ komu: 'Komu:', predmet: 'Predmet:', subjHint: 'Ak ste nás už kontaktovali, pokračujte prosím v pôvodnom e-mailovom vlákne. V prípade novej žiadosti pokojne skopírujte tento predmet:', cpTo: 'Kopírovať adresu', cpSubj: 'Kopírovať predmet', cpTxt: 'Kopírovať text', mail: 'Otvoriť v Outlooku', copied: 'Skopírované', mailLong: 'Text je dlhý – vložte ho do e-mailu ručne (už je skopírovaný).',
  errHead: 'Ešte doplňte:', eName: 'meno a priezvisko', eMail: 'platný pracovný e-mail', eMesto: 'mesto', eUlice: 'ulicu a číslo', eNazev: 'vlastný názov pobočky (alebo zrušte zaškrtnutie)', eRoom: 'aspoň jednu miestnosť', eDup: 'dve miestnosti majú rovnaký názov', eSpr: 'aspoň jedného správcu – pri ručnom schvaľovaní', eBad: 'neplatný e-mail správcu: ', eMax: 'najdlhšiu schôdzku ako celé číslo hodín',
  unknownObec: 'Obec nenachádzame v zozname obcí ČR a SR – skontrolujte názov.', subj: 'Žiadosť o zasadacie miestnosti – ',
  foot: 'Formulár nič neukladá ani neodosiela – všetko zostáva len vo vašom prehliadači, kým text sami nepošlete e-mailom.'
