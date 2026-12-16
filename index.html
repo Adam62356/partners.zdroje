@@ -85,7 +85,6 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--row);border:1px 
 .steps{margin:0 0 16px;padding-left:20px}
 footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 /* náhled v Outlooku */
-@media (min-width:1120px){.wrap{max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:24px}.wrap>*{grid-column:1}.wrap>#ol{grid-column:2;grid-row:2 / span 12;align-self:start;position:sticky;top:84px}}
 #ol{padding:0;overflow:hidden}#ol .olh{padding:18px 20px 12px}#ol .olh h2{margin:0 0 2px}#ol .olh p{margin:0;color:var(--mute);font-size:13px}
 .oltabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--line)}.oltabs button{border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--mute);padding:10px 8px;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px}.oltabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
 .olbody{background:#f0f0f0;padding:16px}
@@ -94,7 +93,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 .ow .lbl{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:14px;font-weight:600}.ow .lbl span{font-weight:400;color:#616161}
 .ow .dd{margin:0 18px;border:1px solid #d1d1d1;border-radius:4px;padding:8px 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff;width:calc(100% - 36px);text-align:left;font-family:inherit;color:#242424}
 .ow .dd:hover{border-color:#888}.ow .dd[aria-expanded=true]{border-color:#0f6cbd;box-shadow:inset 0 -2px 0 #0f6cbd}
-.ow .menu{margin:4px 18px 0;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px 0;font-size:14px}.ow .menu .g{font-weight:600;padding:8px 14px 4px}.ow .menu .it{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;cursor:pointer;border:0;background:none;width:100%;font:inherit;font-size:14px;color:#242424;text-align:left}.ow .menu .it:hover,.ow .menu .it.me{background:#f5f5f5}.ow .menu .it.me{font-weight:600;box-shadow:inset 3px 0 0 #0f6cbd}
+.ow .menu{margin:4px 18px 0;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px 0;font-size:14px}.ow .menu .g{font-weight:600;padding:8px 14px 4px}.ow .menu .it{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;cursor:pointer;border:0;background:none;width:100%;font:inherit;font-size:14px;color:#242424;text-align:left}.ow .menu .it:hover,.ow .menu .it.me{background:#f5f5f5}.ow .menu .it.me{font-weight:600;box-shadow:inset 3px 0 0 #0f6cbd}.ow .menu .it.hi{font-weight:600;color:#0f6cbd}.ow .menu .it.off{color:#8a8a8a;cursor:default}.ow .menu .it.off:hover{background:none}.ow .menu .it.back{font-weight:600;border-bottom:1px solid #e0e0e0;margin-bottom:4px}
 .ow .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 18px}.ow .row2 div{font-size:14px;font-weight:600}.ow .row2 span{display:block;margin-top:4px;border:1px solid #d1d1d1;border-radius:4px;padding:6px 8px;font-weight:400;color:#616161}
 .ow .sec{border-top:1px solid #e0e0e0;margin-top:12px;padding:12px 18px 14px}.ow .sec>b{font-size:14px;font-weight:600;display:block;margin-bottom:8px}
 .ow .rm{display:flex;gap:12px;align-items:center;padding:7px 0;cursor:pointer;border-radius:4px}.ow .rm:hover{background:#f5f5f5}.ow .rm.sel{background:#ebf3fc}
@@ -361,7 +360,7 @@ function update() {
   renderOL();
 }
 // ---------- náhled v Outlooku ----------
-let olTab = 'find', olOpen = false, olPicked = true, olRoom = 0;
+let olTab = 'find', olOpen = false, olPicked = true, olRoom = 0, olCity = null;
 const rlName = () => { const m = clean($('#mesto').value), u = clean($('#ulice').value), p = clean($('#dopl').value).replace(/^\((.*)\)$/, '$1'); if (!m || !u) return ''; return $('#vlastni').checked && clean($('#nazev').value) ? `${m} - ${clean($('#nazev').value)}` : `${m} - ${u}${p ? ` (${p})` : ''}`; };
 // přepisuje jen při skutečné změně – jinak by klik po opuštění pole (change) trefil už nahrazený prvek
 const olSet = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };
@@ -374,13 +373,16 @@ function renderOL() {
   $$('[data-oltab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.oltab === olTab)));
   const ico = '<span class="av" aria-hidden="true"><i></i></span>';
   if (olTab === 'find') {
-    const cities = [...new Set(['Bratislava', 'Brno', 'Praha', 'Poradcovská síť', 'Sprostredkovateľská sieť', ...(m ? [m] : [])])].sort((a, b) => a.localeCompare(b, 'cs'));
+    // „města“ v Room Finderu = atribut City; pobočky mají jako City síť, skutečné město se tam nepřidává
+    const cities = ['Bratislava', 'Brno', 'Poradcovská síť', 'Praha', 'Sprostredkovateľská sieť'];
     const sel = rl && olPicked;
     olSet(body, `<div class="ow" aria-label="${esc(t.owFind)}">
       <div class="owh"><b>${esc(t.owFind)}</b><span class="x" aria-hidden="true">×</span></div>
       <div class="lbl">${esc(t.owBud)}<span>${esc(t.owClr)}</span></div>
       <button type="button" class="dd" id="olDd" aria-expanded="${olOpen}">${sel ? esc(rl) : `<span style="color:#616161">${esc(rl ? t.owPick : t.owPick)}</span>`}<span aria-hidden="true">⌄</span></button>
-      ${olOpen ? `<div class="menu" role="listbox">${rl ? `<div class="g">${esc(t.owRecent)}</div><button type="button" class="it me" data-olpick="1">${esc(rl)}<span style="font-size:12px;color:#0f6cbd">${esc(t.olNoteMe)}</span></button>` : ''}<div class="g">${esc(t.owAll)}</div>${cities.map(c => `<button type="button" class="it${c === sit || c === m ? ' me' : ''}"${c === sit || c === m ? ' data-olpick="1"' : ''}>${esc(c)}<span aria-hidden="true">›</span></button>`).join('')}</div>` : ''}
+      ${olOpen ? `<div class="menu" role="listbox">${olCity
+        ? `<button type="button" class="it back" data-olback="1"><span><span aria-hidden="true">‹</span>&nbsp; ${esc(olCity)}</span></button>${rl ? `<button type="button" class="it me" data-olpick="1">${esc(rl)}<span style="font-size:12px;color:#0f6cbd">${esc(t.olNoteMe)}</span></button>` : `<div class="it off">${esc(t.owEmpty)}</div>`}`
+        : `<div class="g">${esc(t.owAll)}</div>${cities.map(c => c === sit ? `<button type="button" class="it hi" data-olcity="1">${esc(c)}<span aria-hidden="true">›</span></button>` : `<div class="it off">${esc(c)}<span aria-hidden="true">›</span></div>`).join('')}`}</div>` : ''}
       <div class="row2"><div>${esc(t.owKap)}<span>${esc(t.owAny)}…</span></div><div>${esc(t.owPod)}<span>${esc(t.owAny)}…</span></div></div>
       <div class="lbl" style="padding-top:4px">${esc(t.owFn)}</div><div class="dd" style="cursor:default;color:#616161">${esc(t.owFnNo)}<span aria-hidden="true">⌄</span></div>
       <div class="sec">${!rl ? `<p class="empty">${esc(t.owEmpty)}</p>` : !sel ? `<p class="empty">${esc(t.owPick)}</p>` : `<b>${esc(t.owIn)} ${esc(rl)}</b>${rs.length ? rs.map((r, i) => `<div class="rm" data-olroom="${i}" title="${esc(t.olTabCal)}">${ico}<div><div class="rn">${esc(disp(r.n))}</div><div class="meta"><span class="ok">◷ ${esc(t.owFree)}</span>${r.k ? `<span>👤 ${esc(r.k)}</span>` : ''}<span>⌖ ${esc(sit)}</span></div></div></div>`).join('') : `<p class="empty">${esc(t.owNoRoom)}</p>`}`}</div>
@@ -405,10 +407,12 @@ function renderOL() {
 }
 document.addEventListener('click', e => {
   const tb = e.target.closest('[data-oltab]'); if (tb) { olTab = tb.dataset.oltab; olOpen = false; renderOL(); return; }
-  if (e.target.closest('#olDd')) { olOpen = !olOpen; renderOL(); return; }
-  const pk = e.target.closest('[data-olpick]'); if (pk) { olPicked = true; olOpen = false; renderOL(); return; }
+  if (e.target.closest('#olDd')) { olOpen = !olOpen; olCity = null; renderOL(); return; }
+  if (e.target.closest('[data-olcity]')) { olCity = $('#sit').value; renderOL(); return; }
+  if (e.target.closest('[data-olback]')) { olCity = null; renderOL(); return; }
+  const pk = e.target.closest('[data-olpick]'); if (pk) { olPicked = true; olOpen = false; olCity = null; renderOL(); return; }
   const rm = e.target.closest('[data-olroom]'); if (rm) { olRoom = +rm.dataset.olroom; olTab = 'cal'; renderOL(); return; }
-  if (olOpen && !e.target.closest('.menu')) { olOpen = false; renderOL(); }
+  if (olOpen && !e.target.closest('.menu')) { olOpen = false; olCity = null; renderOL(); }
 });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 async function copy(text) {
