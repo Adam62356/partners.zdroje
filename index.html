@@ -47,6 +47,11 @@ input:disabled{background:var(--row);color:var(--mute)}
 .room{display:grid;grid-template-columns:1fr 140px 44px;gap:12px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
 .room:first-child{border-top:0;padding-top:0}
 .room .f{margin:0}
+.room .ovw{grid-column:1/-1;margin-top:-2px}.room .ovw .chk{margin:0;font-size:14px}
+.ovp{margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;background:var(--row)}
+.ovp .f{margin:0 0 12px}.ovp .f:last-child{margin-bottom:0}.ovp textarea{min-height:56px}.ovp .radio label{padding:9px 12px;background:#fff}.ovp .radio label:has(input:checked){background:var(--tint)}
+.ovp .same{font-size:13px;color:var(--mute);margin:0 0 10px}.ovp .diff{font-size:13px;color:var(--accentD);margin:0 0 10px;font-weight:500}
+.ovtag{display:inline-block;font-size:12px;font-weight:500;color:var(--accentD);background:var(--tint);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:1px}
 .del{height:44px;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;cursor:pointer;font-size:20px}
 .del:hover{color:var(--red);border-color:var(--red)}
 .btn{font:inherit;font-size:15px;font-weight:500;border-radius:6px;padding:10px 18px;cursor:pointer;border:1px solid var(--accent);background:#fff;color:var(--accent)}
@@ -79,6 +84,27 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--row);border:1px 
 .ok{color:var(--accent);font-size:14px;font-weight:500}
 .steps{margin:0 0 16px;padding-left:20px}
 footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
+/* náhled v Outlooku */
+@media (min-width:1120px){.wrap{max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:24px}.wrap>*{grid-column:1}.wrap>#ol{grid-column:2;grid-row:2 / span 12;align-self:start;position:sticky;top:84px}}
+#ol{padding:0;overflow:hidden}#ol .olh{padding:18px 20px 12px}#ol .olh h2{margin:0 0 2px}#ol .olh p{margin:0;color:var(--mute);font-size:13px}
+.oltabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--line)}.oltabs button{border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--mute);padding:10px 8px;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px}.oltabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.olbody{background:#f0f0f0;padding:16px}
+.ow{background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:#242424;overflow:hidden}
+.ow .owh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}.ow .owh b{font-size:20px;font-weight:600}.ow .x{font-size:20px;color:#616161}
+.ow .lbl{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:14px;font-weight:600}.ow .lbl span{font-weight:400;color:#616161}
+.ow .dd{margin:0 18px;border:1px solid #d1d1d1;border-radius:4px;padding:8px 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff;width:calc(100% - 36px);text-align:left;font-family:inherit;color:#242424}
+.ow .dd:hover{border-color:#888}.ow .dd[aria-expanded=true]{border-color:#0f6cbd;box-shadow:inset 0 -2px 0 #0f6cbd}
+.ow .menu{margin:4px 18px 0;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px 0;font-size:14px}.ow .menu .g{font-weight:600;padding:8px 14px 4px}.ow .menu .it{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;cursor:pointer;border:0;background:none;width:100%;font:inherit;font-size:14px;color:#242424;text-align:left}.ow .menu .it:hover,.ow .menu .it.me{background:#f5f5f5}.ow .menu .it.me{font-weight:600;box-shadow:inset 3px 0 0 #0f6cbd}
+.ow .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 18px}.ow .row2 div{font-size:14px;font-weight:600}.ow .row2 span{display:block;margin-top:4px;border:1px solid #d1d1d1;border-radius:4px;padding:6px 8px;font-weight:400;color:#616161}
+.ow .sec{border-top:1px solid #e0e0e0;margin-top:12px;padding:12px 18px 14px}.ow .sec>b{font-size:14px;font-weight:600;display:block;margin-bottom:8px}
+.ow .rm{display:flex;gap:12px;align-items:center;padding:7px 0;cursor:pointer;border-radius:4px}.ow .rm:hover{background:#f5f5f5}.ow .rm.sel{background:#ebf3fc}
+.ow .av{width:36px;height:36px;border-radius:50%;background:#3b5bcc;flex:none;display:flex;align-items:center;justify-content:center}.ow .av i{width:10px;height:14px;border:1.5px solid #fff;border-radius:2px}
+.ow .rn{font-size:15px;overflow-wrap:anywhere}.ow .meta{font-size:13px;color:#616161;display:flex;gap:10px;flex-wrap:wrap}.ow .meta .ok{color:#0e7a0d;font-size:13px;font-weight:400}
+.ow .empty{color:#616161;font-size:14px}
+.cal{padding:12px 18px 16px}.cal .day{display:grid;grid-template-columns:44px 1fr;font-size:12px;color:#616161}.cal .h{height:36px;border-top:1px solid #e6e6e6;padding-top:2px}.cal .lane{position:relative;grid-row:1 / span 6;grid-column:2}
+.cal .ev{position:absolute;left:4px;right:4px;background:#dce8fa;border-left:3px solid #0f6cbd;border-radius:3px;padding:3px 8px;color:#242424;font-size:13px;overflow:hidden}.cal .ev small{display:block;color:#616161}
+.olinfo{margin:0 20px 14px;padding:12px 14px;background:var(--tint);border-radius:6px;font-size:13px;color:var(--ink)}.olinfo a{color:var(--accentD);font-weight:500}.olinfo b{display:block;margin-top:6px;font-weight:600}
+.olnote{padding:12px 20px 16px;font-size:13px;color:var(--mute)}.olnote b{color:var(--ink);font-weight:500}
 @media (max-width:560px){.room{grid-template-columns:1fr 90px 44px}h1{font-size:22px}.top{padding:0 16px}}
 </style>
 </head>
@@ -102,22 +128,15 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
     <div class="grid">
       <div class="f"><label class="l" for="sit" data-t="sit"></label><select id="sit"><option value="Poradcovská síť">Poradcovská síť (CZ)</option><option value="Sprostredkovateľská sieť">Sprostredkovateľská sieť (SK)</option></select></div>
       <div class="f"><label class="l" for="mesto" data-t="mesto"></label><input type="text" id="mesto" list="obce" autocomplete="off"></div>
-      <div class="f"><label class="l" for="ulice" data-t="ulice"></label><input type="text" id="ulice" autocomplete="off" placeholder="Example 12"></div>
+      <div class="f"><label class="l" for="ulice" data-t="ulice"></label><input type="text" id="ulice" autocomplete="off" placeholder="Ulice 12"></div>
       <div class="f"><label class="l" for="dopl"><span data-t="dopl"></span> <span class="opt" data-t="optional"></span></label><input type="text" id="dopl" autocomplete="off"><span class="hint" data-t="doplHint"></span></div>
     </div>
     <div class="f" style="margin-top:14px">
+      <div class="prev" id="namePrev" style="margin:0 0 12px"></div>
       <label class="chk"><input type="checkbox" id="vlastni"><span data-t="vlastni"></span></label>
-      <input type="text" id="nazev" autocomplete="off" placeholder="PM Example" disabled>
+      <input type="text" id="nazev" autocomplete="off" disabled>
       <label class="chk"><input type="checkbox" id="adrVN" disabled><span data-t="adrVN"></span></label>
-      <div class="prev" id="namePrev"></div>
     </div>
-  </section>
-
-  <section class="card">
-    <h2 data-t="s3"></h2><p class="sub" data-t="s3sub"></p>
-    <div id="rooms"></div>
-    <button type="button" class="btn" id="addRoom" data-t="addRoom"></button>
-    <p class="hint" data-t="kapHint" style="margin:12px 0 0"></p>
   </section>
 
   <section class="card">
@@ -132,6 +151,21 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
     <div class="f" style="max-width:320px"><label class="l" for="maxh"><span data-t="maxh"></span> <span class="opt" data-t="optional"></span></label><input type="number" id="maxh" min="1" max="1440" inputmode="numeric" placeholder="72"><span class="hint" data-t="maxhHint"></span></div>
     <div class="f"><label class="l" for="pozn"><span data-t="pozn"></span> <span class="opt" data-t="optional"></span></label><textarea id="pozn"></textarea></div>
   </section>
+
+  <section class="card">
+    <h2 data-t="s3"></h2><p class="sub" data-t="s3sub"></p>
+    <div id="rooms"></div>
+    <button type="button" class="btn" id="addRoom" data-t="addRoom"></button>
+    <p class="hint" data-t="kapHint" style="margin:12px 0 0"></p>
+  </section>
+
+  <aside class="card" id="ol" aria-labelledby="olT">
+    <div class="olh"><h2 id="olT" data-t="olTitle"></h2><p data-t="olSub"></p></div>
+    <p class="olinfo"><span data-t="olOcc"></span> <a href="https://wiki.partners.cz/cs/wiki/kalendar-rezervace-mistnosti#2-jak-si-zobrazit-rezervace-dane-mistnosti-5" target="_blank" rel="noopener" data-t="olOccLink"></a><b data-t="olOrf"></b></p>
+    <div class="oltabs" role="tablist"><button type="button" role="tab" id="olTab1" aria-selected="true" data-oltab="find" data-t="olTabFind"></button><button type="button" role="tab" id="olTab2" aria-selected="false" data-oltab="cal" data-t="olTabCal"></button></div>
+    <div class="olbody" id="olBody" role="tabpanel"></div>
+    <p class="olnote" id="olNote"></p>
+  </aside>
 
   <section class="card">
     <h2 data-t="s5"></h2><p class="sub" data-t="s5sub"></p>
@@ -165,9 +199,9 @@ cs: {
  s2: 'Kde místnosti jsou', s2sub: 'Podle adresy místnosti pojmenujeme a zařadíme v Outlooku.', sit: 'Síť', mesto: 'Město / obec', ulice: 'Ulice a číslo', dopl: 'Doplněk', optional: 'nepovinné', doplHint: 'Patro nebo jiné rozlišení, např. 3. patro. Použijte, pokud je na stejné adrese víc poboček.',
  vlastni: 'Chci vlastní název pobočky (jinak se použije adresa)', adrVN: 'Přidat k vlastnímu názvu adresu v závorce',
  prevName: 'Název pobočky', prevRoom: 'Místnost se v Outlooku zobrazí jako', prevEmpty: 'Vyplňte město a ulici, ukážeme vám, jak se budou místnosti jmenovat.',
- s3: 'Místnosti', s3sub: 'Názvy si vymyslete sami – krátké a srozumitelné, např. Velká zasedačka, Sydney, 2. patro.', roomName: 'Název místnosti', kap: 'Kapacita', kapPh: 'nepovinné', addRoom: '+ Přidat místnost', remove: 'Odebrat místnost',
+ s3: 'Místnosti', s3sub: 'Názvy si vymyslete sami – krátké a srozumitelné, např. Velká zasedačka, Sydney, 2. patro. Když má místnost fungovat jinak než podle výchozích pravidel, zaškrtněte u ní Jiná pravidla než výchozí.', roomName: 'Název místnosti', kap: 'Kapacita', kapPh: 'nepovinné', addRoom: '+ Přidat místnost', remove: 'Odebrat místnost',
  kapHint: 'Kapacita je jen informativní – zobrazí se u místnosti, ale systém počet lidí nehlídá.',
- s4: 'Správa a rezervace', s4sub: 'Kdo se o místnosti stará a jak se potvrzují rezervace.', spravci: 'Správci místností (e-maily)', spravciHint: 'Správci mohou upravovat a rušit rezervace místností. Jak přidat místnost, najdete v návodu na wiki. Více e-mailů oddělte čárkou nebo novým řádkem.',
+ s4: 'Výchozí pravidla pro místnosti', s4sub: 'Platí pro všechny místnosti pobočky. Pokud má některá místnost mít jiná pravidla (jiného správce, ruční schvalování…), zaškrtnete to v dalším kroku přímo u ní.', spravci: 'Správci místností (e-maily)', spravciHint: 'Správci mohou upravovat a rušit rezervace místností. Jak přidat místnost, najdete v návodu na wiki. Více e-mailů oddělte čárkou nebo novým řádkem.',
  schval: 'Potvrzování rezervací', auto: 'Automaticky', autoHint: 'Volný termín se potvrdí hned, obsazený se odmítne.', rucne: 'Ručně – schvalují správci', rucneHint: 'Každou rezervaci musí potvrdit některý ze správců.',
  maxh: 'Nejdelší možná schůzka (hodiny)', maxhHint: 'Nevyplněno = 72 hodin.', pozn: 'Poznámka',
  s5: 'Nastavujeme jednotně pro všechny', s5sub: 'Tyto věci nevyplňujete – platí pro všechny místnosti v síti.',
@@ -176,7 +210,13 @@ cs: {
  komu: 'Komu:', predmet: 'Předmět:', subjHint: 'Pokud jste nás už kontaktovali, pokračujte prosím v původním e-mailovém vlákně. V případě nové žádosti klidně zkopírujte tento předmět:', cpTo: 'Kopírovat adresu', cpSubj: 'Kopírovat předmět', cpTxt: 'Kopírovat text', mail: 'Otevřít v Outlooku', copied: 'Zkopírováno', mailLong: 'Text je dlouhý – vložte ho do e-mailu ručně (už je zkopírovaný).',
  errHead: 'Ještě doplňte:', eName: 'jméno a příjmení', eMail: 'platný pracovní e-mail', eMesto: 'město', eUlice: 'ulici a číslo', eNazev: 'vlastní název pobočky (nebo zrušte zaškrtnutí)', eRoom: 'aspoň jednu místnost', eDup: 'dvě místnosti mají stejný název', eSpr: 'aspoň jednoho správce – při ručním schvalování', eBad: 'neplatný e-mail správce: ', eMax: 'nejdelší schůzku jako celé číslo hodin',
  unknownObec: 'Obec nenacházíme v seznamu obcí ČR a SR – zkontrolujte název.', subj: 'Žádost o zasedací místnosti – ',
- foot: 'Formulář nic neukládá ani neodesílá – vše zůstává jen ve vašem prohlížeči, dokud text sami nepošlete e-mailem.'
+ foot: 'Formulář nic neukládá ani neodesílá – vše zůstává jen ve vašem prohlížeči, dokud text sami nepošlete e-mailem.',
+ olTitle: 'Náhled v Outlooku', olSub: 'Takhle kolegové najdou vaše místnosti při plánování schůzky (Místnosti / Vyhledávač místností). Mění se podle toho, co vyplníte – klikejte.', olTabFind: 'Vyhledávač místností', olTabCal: 'Kalendář místnosti',
+ owFind: 'Vyhledávač místností', owBud: 'Budova', owClr: 'Vymazat filtry', owKap: 'Kapacita', owPod: 'Podlaží', owAny: 'Libovolná', owFn: 'Funkce', owFnNo: 'Žádné funkce nejsou k dispozici.', owRecent: 'Budovy v poslední době', owAll: 'Všechna města', owIn: 'Konferenční místnosti v:', owFree: 'K dispozici', owPick: 'Vyberte budovu', owNoRoom: 'Zatím žádná místnost – přidejte ji ve formuláři.', owEmpty: 'Vyplňte město a ulici – pak se tu objeví vaše budova.',
+ calDay: 'Dnes', calWho: 'Rezervace kolegy', calYou: 'Vaše schůzka', calHint: 'Ostatní uvidí jen jméno toho, kdo místnost rezervoval – předmět schůzky vidí jen pozvaní.',
+ ovChk: 'Jiná pravidla než výchozí', ovSpr: 'Správci této místnosti', ovSprHint: 'U této místnosti nahradí výchozí správce. Necháte-li prázdné, budou bez správce.', ovSame: 'Zatím stejné jako výchozí – upravte, co má být u této místnosti jinak.', ovDiff: 'Jinak než výchozí: ', ovK: { spr: 'správci', sch: 'potvrzování', mh: 'nejdelší schůzka' }, ovTag: 'vlastní pravidla', eRoomSpr: 'správce u místnosti s ručním schvalováním: ', eRoomBad: 'neplatný e-mail u místnosti ', eRoomMax: 'nejdelší schůzku (celé číslo) u místnosti ',
+ prevOrf: 'Pokud v Orfeus Office vyberete zasedačku jako místo schůzky, odešle se tento název i klientovi: „{n}“.', olOcc: 'Jak si zobrazit obsazenost (rezervace) konkrétní místnosti:', olOccLink: 'návod na wiki', olOrf: 'Orfeus Office zatím nemá funkci na zobrazení obsazenosti místností – použijte Outlook.',
+ olNote1: 'Ve skutečném Outlooku se nové místnosti objeví až do 72 hodin po nastavení.', olNoteMe: 'Vaše budova', olManual: 'Rezervace se potvrdí až po schválení správcem.', olAuto: 'Volný termín se potvrdí hned.', olMax: 'Nejdelší schůzka: {h} h.'
 },
 sk: {
  title: 'Žiadosť o zasadacie miestnosti', intro: 'Vyplňte údaje o pobočke a miestnostiach. Na konci sa vytvorí text, ktorý skopírujete do e-mailu a pošlete nám. Nič sa nikam neodosiela ani neukladá.',
@@ -184,9 +224,9 @@ sk: {
  s2: 'Kde sú miestnosti', s2sub: 'Podľa adresy miestnosti pomenujeme a zaradíme v Outlooku.', sit: 'Sieť', mesto: 'Mesto / obec', ulice: 'Ulica a číslo', dopl: 'Doplnok', optional: 'nepovinné', doplHint: 'Poschodie alebo iné rozlíšenie, napr. 3. poschodie. Použite, ak je na rovnakej adrese viac pobočiek.',
  vlastni: 'Chcem vlastný názov pobočky (inak sa použije adresa)', adrVN: 'Pridať k vlastnému názvu adresu v zátvorke',
  prevName: 'Názov pobočky', prevRoom: 'Miestnosť sa v Outlooku zobrazí ako', prevEmpty: 'Vyplňte mesto a ulicu, ukážeme vám, ako sa budú miestnosti volať.',
- s3: 'Miestnosti', s3sub: 'Názvy si vymyslite sami – krátke a zrozumiteľné, napr. Veľká zasadačka, Sydney, 2. poschodie.', roomName: 'Názov miestnosti', kap: 'Kapacita', kapPh: 'nepovinné', addRoom: '+ Pridať miestnosť', remove: 'Odobrať miestnosť',
+ s3: 'Miestnosti', s3sub: 'Názvy si vymyslite sami – krátke a zrozumiteľné, napr. Veľká zasadačka, Sydney, 2. poschodie. Ak má miestnosť fungovať inak ako podľa predvolených pravidiel, zaškrtnite pri nej Iné pravidlá ako predvolené.', roomName: 'Názov miestnosti', kap: 'Kapacita', kapPh: 'nepovinné', addRoom: '+ Pridať miestnosť', remove: 'Odobrať miestnosť',
  kapHint: 'Kapacita je len informatívna – zobrazí sa pri miestnosti, ale systém počet ľudí nestráži.',
- s4: 'Správa a rezervácie', s4sub: 'Kto sa o miestnosti stará a ako sa potvrdzujú rezervácie.', spravci: 'Správcovia miestností (e-maily)', spravciHint: 'Správcovia môžu upravovať a rušiť rezervácie miestností. Ako pridať miestnosť, nájdete v návode na wiki. Viac e-mailov oddeľte čiarkou alebo novým riadkom.',
+ s4: 'Predvolené pravidlá pre miestnosti', s4sub: 'Platia pre všetky miestnosti pobočky. Ak má niektorá miestnosť mať iné pravidlá (iného správcu, ručné schvaľovanie…), zaškrtnete to v ďalšom kroku priamo pri nej.', spravci: 'Správcovia miestností (e-maily)', spravciHint: 'Správcovia môžu upravovať a rušiť rezervácie miestností. Ako pridať miestnosť, nájdete v návode na wiki. Viac e-mailov oddeľte čiarkou alebo novým riadkom.',
  schval: 'Potvrdzovanie rezervácií', auto: 'Automaticky', autoHint: 'Voľný termín sa potvrdí hneď, obsadený sa odmietne.', rucne: 'Ručne – schvaľujú správcovia', rucneHint: 'Každú rezerváciu musí potvrdiť niektorý zo správcov.',
  maxh: 'Najdlhšia možná schôdzka (hodiny)', maxhHint: 'Nevyplnené = 72 hodín.', pozn: 'Poznámka',
  s5: 'Nastavujeme jednotne pre všetkých', s5sub: 'Tieto veci nevypĺňate – platia pre všetky miestnosti v sieti.',
@@ -195,7 +235,13 @@ sk: {
  komu: 'Komu:', predmet: 'Predmet:', subjHint: 'Ak ste nás už kontaktovali, pokračujte prosím v pôvodnom e-mailovom vlákne. V prípade novej žiadosti pokojne skopírujte tento predmet:', cpTo: 'Kopírovať adresu', cpSubj: 'Kopírovať predmet', cpTxt: 'Kopírovať text', mail: 'Otvoriť v Outlooku', copied: 'Skopírované', mailLong: 'Text je dlhý – vložte ho do e-mailu ručne (už je skopírovaný).',
  errHead: 'Ešte doplňte:', eName: 'meno a priezvisko', eMail: 'platný pracovný e-mail', eMesto: 'mesto', eUlice: 'ulicu a číslo', eNazev: 'vlastný názov pobočky (alebo zrušte zaškrtnutie)', eRoom: 'aspoň jednu miestnosť', eDup: 'dve miestnosti majú rovnaký názov', eSpr: 'aspoň jedného správcu – pri ručnom schvaľovaní', eBad: 'neplatný e-mail správcu: ', eMax: 'najdlhšiu schôdzku ako celé číslo hodín',
  unknownObec: 'Obec nenachádzame v zozname obcí ČR a SR – skontrolujte názov.', subj: 'Žiadosť o zasadacie miestnosti – ',
- foot: 'Formulár nič neukladá ani neodosiela – všetko zostáva len vo vašom prehliadači, kým text sami nepošlete e-mailom.'
+ foot: 'Formulár nič neukladá ani neodosiela – všetko zostáva len vo vašom prehliadači, kým text sami nepošlete e-mailom.',
+ olTitle: 'Náhľad v Outlooku', olSub: 'Takto kolegovia nájdu vaše miestnosti pri plánovaní schôdzky (Miestnosti / Vyhľadávač miestností). Mení sa podľa toho, čo vyplníte – klikajte.', olTabFind: 'Vyhľadávač miestností', olTabCal: 'Kalendár miestnosti',
+ owFind: 'Vyhľadávač miestností', owBud: 'Budova', owClr: 'Vymazať filtre', owKap: 'Kapacita', owPod: 'Poschodie', owAny: 'Ľubovoľná', owFn: 'Funkcie', owFnNo: 'Nie sú k dispozícii žiadne funkcie.', owRecent: 'Nedávne budovy', owAll: 'Všetky mestá', owIn: 'Konferenčné miestnosti v:', owFree: 'K dispozícii', owPick: 'Vyberte budovu', owNoRoom: 'Zatiaľ žiadna miestnosť – pridajte ju vo formulári.', owEmpty: 'Vyplňte mesto a ulicu – potom sa tu objaví vaša budova.',
+ calDay: 'Dnes', calWho: 'Rezervácia kolegu', calYou: 'Vaša schôdzka', calHint: 'Ostatní uvidia len meno toho, kto miestnosť rezervoval – predmet schôdzky vidia len pozvaní.',
+ ovChk: 'Iné pravidlá ako predvolené', ovSpr: 'Správcovia tejto miestnosti', ovSprHint: 'Pri tejto miestnosti nahradí predvolených správcov. Ak necháte prázdne, bude bez správcu.', ovSame: 'Zatiaľ rovnaké ako predvolené – upravte, čo má byť pri tejto miestnosti inak.', ovDiff: 'Inak ako predvolené: ', ovK: { spr: 'správcovia', sch: 'potvrdzovanie', mh: 'najdlhšia schôdzka' }, ovTag: 'vlastné pravidlá', eRoomSpr: 'správcu pri miestnosti s ručným schvaľovaním: ', eRoomBad: 'neplatný e-mail pri miestnosti ', eRoomMax: 'najdlhšiu schôdzku (celé číslo) pri miestnosti ',
+ prevOrf: 'Ak v Orfeus Office vyberiete zasadačku ako miesto schôdzky, odošle sa tento názov aj klientovi: „{n}“.', olOcc: 'Ako si zobraziť obsadenosť (rezervácie) konkrétnej miestnosti:', olOccLink: 'návod na wiki', olOrf: 'Orfeus Office zatiaľ nemá funkciu na zobrazenie obsadenosti miestností – použite Outlook.',
+ olNote1: 'V skutočnom Outlooku sa nové miestnosti zobrazia až do 72 hodín po nastavení.', olNoteMe: 'Vaša budova', olManual: 'Rezervácia sa potvrdí až po schválení správcom.', olAuto: 'Voľný termín sa potvrdí hneď.', olMax: 'Najdlhšia schôdzka: {h} h.'
 }};
 let lang = 'cs';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -210,7 +256,15 @@ function addRoom(name = '', kap = '') {
   const id = 'r' + (++rid), d = document.createElement('div'); d.className = 'room'; d.dataset.id = id;
   d.innerHTML = `<div class="f"><label class="l" for="${id}n" data-t="roomName">${T[lang].roomName}</label><input type="text" id="${id}n" class="rn" autocomplete="off" maxlength="40"></div>
     <div class="f"><label class="l" for="${id}k" data-t="kap">${T[lang].kap}</label><input type="number" id="${id}k" class="rk" min="1" max="500" inputmode="numeric" placeholder="${T[lang].kapPh}"></div>
-    <button type="button" class="del" aria-label="${T[lang].remove}" title="${T[lang].remove}">×</button>`;
+    <button type="button" class="del" aria-label="${T[lang].remove}" title="${T[lang].remove}">×</button>
+    <div class="ovw"><label class="chk"><input type="checkbox" class="ro" aria-controls="${id}p"><span data-t="ovChk">${T[lang].ovChk}</span></label>
+      <div class="ovp" id="${id}p" hidden>
+        <p class="same" data-ovinfo></p>
+        <div class="f"><label class="l" for="${id}s" data-t="ovSpr">${T[lang].ovSpr}</label><textarea id="${id}s" class="rsp" placeholder="jmeno.prijmeni@partners.cz"></textarea><span class="hint" data-t="ovSprHint">${T[lang].ovSprHint}</span></div>
+        <div class="f"><span class="l" style="font-size:14px;font-weight:600" data-t="schval">${T[lang].schval}</span>
+          <div class="radio"><label><input type="radio" name="${id}c" value="auto"><span data-t="auto">${T[lang].auto}</span></label><label><input type="radio" name="${id}c" value="rucne"><span data-t="rucne">${T[lang].rucne}</span></label></div></div>
+        <div class="f" style="max-width:320px"><label class="l" for="${id}h" data-t="maxh">${T[lang].maxh}</label><input type="number" id="${id}h" class="rmh" min="1" max="1440" inputmode="numeric" placeholder="72"></div>
+      </div></div>`;
   d.querySelector('.rn').value = name; d.querySelector('.rk').value = kap;
   $('#rooms').appendChild(d); return d;
 }
@@ -218,6 +272,7 @@ function applyLang(l) {
   lang = l; document.documentElement.lang = l;
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   $$('[data-t]').forEach(el => { const v = T[l][el.dataset.t]; if (v != null) el.textContent = v; });
+  $('#ulice').placeholder = l === 'sk' ? 'Ulica 12' : 'Ulice 12';
   $$('.rk').forEach(el => el.placeholder = T[l].kapPh); $$('.del').forEach(el => { el.title = el.ariaLabel = T[l].remove; });
   document.title = T[l].title; update();
 }
@@ -228,9 +283,29 @@ function pobName() {
   const a = [clean($('#mesto').value), clean($('#ulice').value)].filter(Boolean).join(', ');
   return a ? a + (p ? ` (${p})` : '') : '';
 }
+// ---------- pravidla: výchozí + vlastní u místnosti (jako v Generátoru – liší se jen to, co se změní) ----------
+const defRules = () => ({ spr: mails($('#spravci').value), sch: ($('input[name=schval]:checked') || {}).value || 'auto', mh: String($('#maxh').value || '').trim() });
+const sameSet = (a, b) => { const x = [...new Set(a.map(v => v.toLowerCase()))].sort().join(','), y = [...new Set(b.map(v => v.toLowerCase()))].sort().join(','); return x === y; };
+function roomData(d) {
+  const r = { n: clean(d.querySelector('.rn').value), k: String(d.querySelector('.rk').value || '').trim(), own: d.querySelector('.ro').checked };
+  const D = defRules(); r.eff = { ...D }; r.diff = [];
+  if (r.own) {
+    const o = { spr: mails(d.querySelector('.rsp').value), sch: (d.querySelector('.ovp input[type=radio]:checked') || {}).value || D.sch, mh: String(d.querySelector('.rmh').value || '').trim() };
+    if (!sameSet(o.spr, D.spr)) r.diff.push('spr');
+    if (o.sch !== D.sch) r.diff.push('sch');
+    if ((o.mh || '72') !== (D.mh || '72')) r.diff.push('mh');
+    r.eff = o;
+  }
+  return r;
+}
+function fillOwn(d) { // při zaškrtnutí předvyplní výchozí hodnoty, ať se jen upraví rozdíl
+  const D = defRules(); d.querySelector('.rsp').value = D.spr.join(', ');
+  const rb = d.querySelector(`.ovp input[value="${D.sch}"]`); if (rb) rb.checked = true;
+  d.querySelector('.rmh').value = D.mh; d.dataset.filled = '1';
+}
 function build() {
   const t = T[lang], E = [], vl = $('#vlastni').checked, spr = mails($('#spravci').value), rucne = $('input[name=schval]:checked').value === 'rucne';
-  const rs = $$('.room').map(d => ({ n: clean(d.querySelector('.rn').value), k: String(d.querySelector('.rk').value || '').trim() })).filter(r => r.n);
+  const rs = $$('.room').map(roomData).filter(r => r.n);
   if (!clean($('#zName').value)) E.push(t.eName);
   if (!emailOk($('#zMail').value.trim())) E.push(t.eMail);
   if (!clean($('#mesto').value)) E.push(t.eMesto);
@@ -241,18 +316,30 @@ function build() {
   const bad = spr.filter(x => !emailOk(x)); if (bad.length) E.push(t.eBad + bad.join(', '));
   if (rucne && !spr.filter(emailOk).length) E.push(t.eSpr);
   const mh = String($('#maxh').value || '').trim(); if (mh && !(/^\d+$/.test(mh) && +mh >= 1)) E.push(t.eMax);
+  rs.filter(r => r.own && r.diff.length).forEach(r => {
+    const b2 = r.eff.spr.filter(x => !emailOk(x)); if (b2.length) E.push(t.eRoomBad + r.n + ': ' + b2.join(', '));
+    if (r.eff.sch === 'rucne' && !r.eff.spr.filter(emailOk).length) E.push(t.eRoomSpr + r.n);
+    if (r.eff.mh && !(/^\d+$/.test(r.eff.mh) && +r.eff.mh >= 1)) E.push(t.eRoomMax + r.n);
+  });
   const L = ['=== ŽÁDOST O NASTAVENÍ POBOČKY ===',
     `Žadatel: ${clean($('#zName').value)} <${$('#zMail').value.trim()}>`,
     `Síť: ${$('#sit').value}`, `Město: ${clean($('#mesto').value)}`, `Ulice: ${clean($('#ulice').value)}`];
   if (clean($('#dopl').value)) L.push(`Doplněk: ${clean($('#dopl').value)}`);
   if (vl && clean($('#nazev').value)) { L.push(`Název pobočky: ${clean($('#nazev').value)}`); L.push(`Adresa v názvu: ${$('#adrVN').checked ? 'ano' : 'ne'}`); }
+  if (rs.some(r => r.own && r.diff.length)) L.push('', '--- Výchozí pravidla (platí pro všechny místnosti, pokud u místnosti není uvedeno jinak) ---');
   if (spr.length) L.push(`Správci: ${spr.join(', ')}`);
   L.push(`Potvrzení rezervace: ${rucne ? 'schvaluje člověk (správci)' : 'automaticky'}`);
   if (rucne && spr.length) L.push(`Schvalovatelé: ${spr.join(', ')}`);
   if (mh) L.push(`Nejdelší schůzka (h): ${mh}`);
   if (clean($('#pozn').value)) L.push(`Poznámka: ${clean($('#pozn').value)}`);
   L.push('', '=== ZASEDAČKY (název; kapacita) ===');
-  rs.forEach(r => L.push(`${r.n}; ${r.k}`.trim()));
+  rs.forEach(r => {
+    if (!(r.own && r.diff.length)) { L.push(`${r.n}; ${r.k}`.trim()); return; }
+    L.push(`${r.n}; ${r.k} – JINÁ PRAVIDLA NEŽ VÝCHOZÍ:`);
+    if (r.diff.includes('spr')) L.push(`   Správci: ${r.eff.spr.join(', ') || '(žádní)'}`);
+    if (r.diff.includes('sch')) L.push(`   Potvrzení rezervace: ${r.eff.sch === 'rucne' ? 'schvaluje člověk (správci této místnosti)' : 'automaticky'}`);
+    if (r.diff.includes('mh')) L.push(`   Nejdelší schůzka (h): ${r.eff.mh || '72'}`);
+  });
   return { E, text: L.join('\n'), subj: t.subj + (pobName() || '…') };
 }
 function update() {
@@ -260,12 +347,69 @@ function update() {
   $('#nazev').disabled = !vl; $('#adrVN').disabled = !vl; if (!vl) $('#adrVN').checked = false;
   const pob = pobName(), adr = adrStr(), m = clean($('#mesto').value);
   const unk = m && !OBK.has(nk(m)) ? `<br><span style="color:var(--red)">${esc(t.unknownObec)}</span>` : '';
-  $('#namePrev').innerHTML = pob ? `${esc(t.prevName)}: <b>${esc(pob)}</b><br>${esc(t.prevRoom)}: <b>${esc(($$('.rn').map(i => clean(i.value)).find(Boolean) || 'Zasedačka') + ' – ' + pob + (vl && $('#adrVN').checked && adr ? ` (${adr})` : ''))}</b>${unk}` : esc(t.prevEmpty) + unk;
+  const dispN = ($$('.rn').map(i => clean(i.value)).find(Boolean) || (lang === 'sk' ? 'Zasadačka' : 'Zasedačka')) + ' – ' + pob + (vl && $('#adrVN').checked && adr ? ` (${adr})` : '');
+  $('#namePrev').innerHTML = pob ? `${esc(t.prevName)}: <b>${esc(pob)}</b><br>${esc(t.prevRoom)}: <b>${esc(dispN)}</b><br><b>(${esc(t.prevOrf.replace('{n}', dispN))})</b>${unk}` : esc(t.prevEmpty) + unk;
+  $$('.room').forEach(d => {
+    const own = d.querySelector('.ro').checked, p = d.querySelector('.ovp'); p.hidden = !own; if (!own) return;
+    const r = roomData(d), inf = p.querySelector('[data-ovinfo]');
+    inf.className = r.diff.length ? 'diff' : 'same'; inf.textContent = r.diff.length ? t.ovDiff + r.diff.map(k => t.ovK[k]).join(', ') : t.ovSame;
+  });
   const b = build();
   $('#errs').hidden = !b.E.length; $('#errs').innerHTML = `<b>${esc(t.errHead)}</b><ul>${b.E.map(e => `<li>${esc(e)}</li>`).join('')}</ul>`;
   $('#txt').textContent = b.text; $('#subj').textContent = b.subj;
   ['#cpTxt', '#mail'].forEach(s => $(s).disabled = !!b.E.length);
+  renderOL();
 }
+// ---------- náhled v Outlooku ----------
+let olTab = 'find', olOpen = false, olPicked = true, olRoom = 0;
+const rlName = () => { const m = clean($('#mesto').value), u = clean($('#ulice').value), p = clean($('#dopl').value).replace(/^\((.*)\)$/, '$1'); if (!m || !u) return ''; return $('#vlastni').checked && clean($('#nazev').value) ? `${m} - ${clean($('#nazev').value)}` : `${m} - ${u}${p ? ` (${p})` : ''}`; };
+// přepisuje jen při skutečné změně – jinak by klik po opuštění pole (change) trefil už nahrazený prvek
+const olSet = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };
+function renderOL() {
+  const t = T[lang], body = $('#olBody'); if (!body) return;
+  const sit = $('#sit').value, m = clean($('#mesto').value), rl = rlName(), pob = pobName(), adr = adrStr(), vl = $('#vlastni').checked;
+  const disp = n => n + ' – ' + pob + (vl && $('#adrVN').checked && adr ? ` (${adr})` : '');
+  const rs = $$('.room').map(roomData).filter(r => r.n);
+  if (olRoom >= rs.length) olRoom = 0;
+  $$('[data-oltab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.oltab === olTab)));
+  const ico = '<span class="av" aria-hidden="true"><i></i></span>';
+  if (olTab === 'find') {
+    const cities = [...new Set(['Bratislava', 'Brno', 'Praha', 'Poradcovská síť', 'Sprostredkovateľská sieť', ...(m ? [m] : [])])].sort((a, b) => a.localeCompare(b, 'cs'));
+    const sel = rl && olPicked;
+    olSet(body, `<div class="ow" aria-label="${esc(t.owFind)}">
+      <div class="owh"><b>${esc(t.owFind)}</b><span class="x" aria-hidden="true">×</span></div>
+      <div class="lbl">${esc(t.owBud)}<span>${esc(t.owClr)}</span></div>
+      <button type="button" class="dd" id="olDd" aria-expanded="${olOpen}">${sel ? esc(rl) : `<span style="color:#616161">${esc(rl ? t.owPick : t.owPick)}</span>`}<span aria-hidden="true">⌄</span></button>
+      ${olOpen ? `<div class="menu" role="listbox">${rl ? `<div class="g">${esc(t.owRecent)}</div><button type="button" class="it me" data-olpick="1">${esc(rl)}<span style="font-size:12px;color:#0f6cbd">${esc(t.olNoteMe)}</span></button>` : ''}<div class="g">${esc(t.owAll)}</div>${cities.map(c => `<button type="button" class="it${c === sit || c === m ? ' me' : ''}"${c === sit || c === m ? ' data-olpick="1"' : ''}>${esc(c)}<span aria-hidden="true">›</span></button>`).join('')}</div>` : ''}
+      <div class="row2"><div>${esc(t.owKap)}<span>${esc(t.owAny)}…</span></div><div>${esc(t.owPod)}<span>${esc(t.owAny)}…</span></div></div>
+      <div class="lbl" style="padding-top:4px">${esc(t.owFn)}</div><div class="dd" style="cursor:default;color:#616161">${esc(t.owFnNo)}<span aria-hidden="true">⌄</span></div>
+      <div class="sec">${!rl ? `<p class="empty">${esc(t.owEmpty)}</p>` : !sel ? `<p class="empty">${esc(t.owPick)}</p>` : `<b>${esc(t.owIn)} ${esc(rl)}</b>${rs.length ? rs.map((r, i) => `<div class="rm" data-olroom="${i}" title="${esc(t.olTabCal)}">${ico}<div><div class="rn">${esc(disp(r.n))}</div><div class="meta"><span class="ok">◷ ${esc(t.owFree)}</span>${r.k ? `<span>👤 ${esc(r.k)}</span>` : ''}<span>⌖ ${esc(sit)}</span></div></div></div>`).join('') : `<p class="empty">${esc(t.owNoRoom)}</p>`}`}</div>
+    </div>`);
+  } else {
+    const r = rs[olRoom], who = clean($('#zName').value) || (lang === 'sk' ? 'Ján Novák' : 'Jan Novák'), d = new Date();
+    const hrs = [9, 10, 11, 12, 13, 14];
+    olSet(body, `<div class="ow">
+      <div class="owh"><b style="font-size:17px">${r ? esc(disp(r.n)) : esc(t.owNoRoom)}</b></div>
+      ${rs.length > 1 ? `<div style="padding:0 18px 6px;display:flex;gap:6px;flex-wrap:wrap">${rs.map((x, i) => `<button type="button" class="dd" style="width:auto;margin:0;padding:4px 10px;font-size:13px${i === olRoom ? ';border-color:#0f6cbd;color:#0f6cbd' : ''}" data-olroom="${i}">${esc(x.n)}${x.own && x.diff.length ? ' ⚙' : ''}</button>`).join('')}</div>` : ''}
+      <div style="padding:2px 18px;font-size:13px;color:#616161">${esc(t.calDay)} · ${d.toLocaleDateString(lang === 'sk' ? 'sk-SK' : 'cs-CZ', { weekday: 'long', day: 'numeric', month: 'numeric' })}</div>
+      <div class="cal"><div class="day">${hrs.map(h => `<div class="h">${h}:00</div>`).join('')}<div class="lane">
+        <div class="ev" style="top:18px;height:52px">${esc(who)}<small>${esc(t.calWho)}</small></div>
+        <div class="ev" style="top:126px;height:50px;background:#e8f5e9;border-left-color:#0e7a0d">${esc(t.calYou)}<small>${esc(lang === 'sk' ? 'Predmet vidíte len vy a pozvaní' : 'Předmět vidíte jen vy a pozvaní')}</small></div>
+      </div></div></div>
+      <p style="margin:0;padding:0 18px 14px;font-size:13px;color:#616161">${esc(t.calHint)}</p>
+    </div>`);
+  }
+  const cr = olTab === 'cal' && rs[olRoom] && rs[olRoom].own && rs[olRoom].diff.length ? rs[olRoom] : null, R = cr ? cr.eff : defRules();
+  const rucne = R.sch === 'rucne', mh = R.mh || '72';
+  olSet($('#olNote'), `${cr ? `<b>${esc(cr.n)} – ${esc(t.ovTag)}:</b> ` : ''}${esc(rucne ? t.olManual : t.olAuto)} ${esc(t.olMax.replace('{h}', mh))}<br>${esc(t.olNote1)}`);
+}
+document.addEventListener('click', e => {
+  const tb = e.target.closest('[data-oltab]'); if (tb) { olTab = tb.dataset.oltab; olOpen = false; renderOL(); return; }
+  if (e.target.closest('#olDd')) { olOpen = !olOpen; renderOL(); return; }
+  const pk = e.target.closest('[data-olpick]'); if (pk) { olPicked = true; olOpen = false; renderOL(); return; }
+  const rm = e.target.closest('[data-olroom]'); if (rm) { olRoom = +rm.dataset.olroom; olTab = 'cal'; renderOL(); return; }
+  if (olOpen && !e.target.closest('.menu')) { olOpen = false; renderOL(); }
+});
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {
@@ -278,6 +422,7 @@ document.addEventListener('input', update);
 document.addEventListener('change', e => {
   if (e.target.id === 'sit') { const l = e.target.value.startsWith('Sprostred') ? 'sk' : 'cs'; if (l !== lang) applyLang(l); }
   if (e.target.id === 'vlastni' && e.target.checked) setTimeout(() => $('#nazev').focus());
+  if (e.target.classList.contains('ro')) { const d = e.target.closest('.room'); if (e.target.checked && !d.dataset.filled) fillOwn(d); }
   update();
 });
 document.addEventListener('click', async e => {
