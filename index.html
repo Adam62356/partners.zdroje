@@ -44,7 +44,8 @@ input:disabled{background:var(--row);color:var(--mute)}
 .radio input{margin-top:4px;accent-color:var(--accent)}
 .radio label:has(input:checked){background:var(--tint)}
 .radio small{display:block;color:var(--mute);font-size:13px}
-.room{display:grid;grid-template-columns:1fr 140px 44px;gap:12px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.room{display:grid;grid-template-columns:1fr 170px 110px 44px;grid-template-areas:'n t k x' 'h h h h';gap:12px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.room>.f:nth-child(1){grid-area:n}.room>.rtw{grid-area:t}.room>.f.rkw{grid-area:k}.room>.del{grid-area:x}.room>.rjh{grid-area:h;margin:-4px 0 0;font-size:13px;color:var(--mute)}.room>.rjh[hidden]{display:none}.room select.rt{width:100%}
 .room:first-child{border-top:0;padding-top:0}
 .room .f{margin:0}
 .room .ovw{grid-column:1/-1;margin-top:-2px}.room .ovw .chk{margin:0;font-size:14px}
@@ -107,7 +108,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 .cal .ev{position:absolute;left:4px;right:4px;background:#dce8fa;border-left:3px solid #0f6cbd;border-radius:3px;padding:3px 8px;color:#242424;font-size:13px;overflow:hidden}.cal .ev small{display:block;color:#616161}
 .olinfo{margin:0 20px 14px;padding:12px 14px;background:var(--tint);border-radius:6px;font-size:13px;color:var(--ink)}.olinfo a{color:var(--accentD);font-weight:500}.olinfo b{display:block;margin-top:6px;font-weight:600}
 .olnote{padding:12px 20px 16px;font-size:13px;color:var(--mute)}.olnote b{color:var(--ink);font-weight:500}
-@media (max-width:560px){.room{grid-template-columns:1fr 90px 44px}h1{font-size:22px}.top{padding:0 16px}}
+@media (max-width:560px){.room{grid-template-columns:1fr 1fr 44px;grid-template-areas:'n n x' 't k k' 'h h h'}h1{font-size:22px}.top{padding:0 16px}}
 </style>
 </head>
 <body>
@@ -201,7 +202,7 @@ cs: {
  s2: 'Kde místnosti jsou', s2sub: 'Podle adresy místnosti pojmenujeme a zařadíme v Outlooku.', sit: 'Síť', mesto: 'Město / obec', ulice: 'Ulice a číslo', dopl: 'Doplněk', optional: 'nepovinné', doplHint: 'Patro nebo jiné rozlišení, např. 3. patro. Použijte, pokud je na stejné adrese víc poboček.',
  vlastni: 'Chci vlastní název pobočky (jinak se použije adresa)', adrVN: 'Přidat k vlastnímu názvu adresu v závorce',
  prevName: 'Název pobočky', prevRoom: 'Místnost se v Outlooku zobrazí jako', prevEmpty: 'Vyplňte město a ulici, ukážeme vám, jak se budou místnosti jmenovat.',
- s3: 'Místnosti', s3sub: 'Názvy si vymyslete sami – krátké a srozumitelné, např. Velká zasedačka, Sydney, 2. patro. Když má místnost fungovat jinak než podle výchozích pravidel, zaškrtněte u ní Jiná pravidla než výchozí.', roomName: 'Název místnosti', kap: 'Kapacita', kapPh: 'nepovinné', addRoom: '+ Přidat místnost', remove: 'Odebrat místnost',
+ s3: 'Místnosti', s3sub: 'Názvy si vymyslete sami – krátké a srozumitelné, např. Velká zasedačka, Sydney, 2. patro. Když má místnost fungovat jinak než podle výchozích pravidel, zaškrtněte u ní Jiná pravidla než výchozí.', roomName: 'Název místnosti', kap: 'Kapacita', kapPh: 'nepovinné', typ: 'Typ', ty_zasedacka: 'Zasedačka', ty_auto: 'Auto', ty_parkovani: 'Parkovací místo', ty_jine: 'Jiné', jineHint: 'Jiné: v Outlooku se zobrazí jen tento název, bez názvu pobočky (např. „Google Meet“).', addRoom: '+ Přidat místnost', remove: 'Odebrat místnost',
  kapHint: 'Kapacita je jen informativní – zobrazí se u místnosti, ale systém počet lidí nehlídá.',
  s4: 'Výchozí pravidla pro místnosti', s4sub: 'Platí pro všechny místnosti pobočky. Pokud má některá místnost mít jiná pravidla (jiného správce, ruční schvalování…), zaškrtnete to v dalším kroku přímo u ní.', spravci: 'Správci místností (e-maily)', spravciHint: 'Správci mohou upravovat a rušit rezervace místností. Jak přidat místnost, najdete v návodu na wiki. Více e-mailů oddělte čárkou nebo novým řádkem.',
  schval: 'Potvrzování rezervací', auto: 'Automaticky', autoHint: 'Volný termín se potvrdí hned, obsazený se odmítne.', rucne: 'Ručně – schvalují správci', rucneHint: 'Každou rezervaci musí potvrdit některý ze správců.',
@@ -226,7 +227,7 @@ sk: {
  s2: 'Kde sú miestnosti', s2sub: 'Podľa adresy miestnosti pomenujeme a zaradíme v Outlooku.', sit: 'Sieť', mesto: 'Mesto / obec', ulice: 'Ulica a číslo', dopl: 'Doplnok', optional: 'nepovinné', doplHint: 'Poschodie alebo iné rozlíšenie, napr. 3. poschodie. Použite, ak je na rovnakej adrese viac pobočiek.',
  vlastni: 'Chcem vlastný názov pobočky (inak sa použije adresa)', adrVN: 'Pridať k vlastnému názvu adresu v zátvorke',
  prevName: 'Názov pobočky', prevRoom: 'Miestnosť sa v Outlooku zobrazí ako', prevEmpty: 'Vyplňte mesto a ulicu, ukážeme vám, ako sa budú miestnosti volať.',
- s3: 'Miestnosti', s3sub: 'Názvy si vymyslite sami – krátke a zrozumiteľné, napr. Veľká zasadačka, Sydney, 2. poschodie. Ak má miestnosť fungovať inak ako podľa predvolených pravidiel, zaškrtnite pri nej Iné pravidlá ako predvolené.', roomName: 'Názov miestnosti', kap: 'Kapacita', kapPh: 'nepovinné', addRoom: '+ Pridať miestnosť', remove: 'Odobrať miestnosť',
+ s3: 'Miestnosti', s3sub: 'Názvy si vymyslite sami – krátke a zrozumiteľné, napr. Veľká zasadačka, Sydney, 2. poschodie. Ak má miestnosť fungovať inak ako podľa predvolených pravidiel, zaškrtnite pri nej Iné pravidlá ako predvolené.', roomName: 'Názov miestnosti', kap: 'Kapacita', kapPh: 'nepovinné', typ: 'Typ', ty_zasedacka: 'Zasadačka', ty_auto: 'Auto', ty_parkovani: 'Parkovacie miesto', ty_jine: 'Iné', jineHint: 'Iné: v Outlooku sa zobrazí len tento názov, bez názvu pobočky (napr. „Google Meet“).', addRoom: '+ Pridať miestnosť', remove: 'Odobrať miestnosť',
  kapHint: 'Kapacita je len informatívna – zobrazí sa pri miestnosti, ale systém počet ľudí nestráži.',
  s4: 'Predvolené pravidlá pre miestnosti', s4sub: 'Platia pre všetky miestnosti pobočky. Ak má niektorá miestnosť mať iné pravidlá (iného správcu, ručné schvaľovanie…), zaškrtnete to v ďalšom kroku priamo pri nej.', spravci: 'Správcovia miestností (e-maily)', spravciHint: 'Správcovia môžu upravovať a rušiť rezervácie miestností. Ako pridať miestnosť, nájdete v návode na wiki. Viac e-mailov oddeľte čiarkou alebo novým riadkom.',
  schval: 'Potvrdzovanie rezervácií', auto: 'Automaticky', autoHint: 'Voľný termín sa potvrdí hneď, obsadený sa odmietne.', rucne: 'Ručne – schvaľujú správcovia', rucneHint: 'Každú rezerváciu musí potvrdiť niektorý zo správcov.',
@@ -257,8 +258,10 @@ let rid = 0;
 function addRoom(name = '', kap = '') {
   const id = 'r' + (++rid), d = document.createElement('div'); d.className = 'room'; d.dataset.id = id;
   d.innerHTML = `<div class="f"><label class="l" for="${id}n" data-t="roomName">${T[lang].roomName}</label><input type="text" id="${id}n" class="rn" autocomplete="off" maxlength="40"></div>
-    <div class="f"><label class="l" for="${id}k" data-t="kap">${T[lang].kap}</label><input type="number" id="${id}k" class="rk" min="1" max="500" inputmode="numeric" placeholder="${T[lang].kapPh}"></div>
+    <div class="f rtw"><label class="l" for="${id}t" data-t="typ">${T[lang].typ}</label><select id="${id}t" class="rt">${['zasedacka', 'auto', 'parkovani', 'jine'].map(v => `<option value="${v}" data-t="ty_${v}">${T[lang]['ty_' + v]}</option>`).join('')}</select></div>
+    <div class="f rkw"><label class="l" for="${id}k" data-t="kap">${T[lang].kap}</label><input type="number" id="${id}k" class="rk" min="1" max="500" inputmode="numeric" placeholder="${T[lang].kapPh}"></div>
     <button type="button" class="del" aria-label="${T[lang].remove}" title="${T[lang].remove}">×</button>
+    <p class="rjh" data-t="jineHint" hidden>${T[lang].jineHint}</p>
     <div class="ovw"><label class="chk"><input type="checkbox" class="ro" aria-controls="${id}p"><span data-t="ovChk">${T[lang].ovChk}</span></label>
       <div class="ovp" id="${id}p" hidden>
         <p class="same" data-ovinfo></p>
@@ -290,7 +293,7 @@ function pobName() {
 const defRules = () => ({ spr: mails($('#spravci').value), sch: ($('input[name=schval]:checked') || {}).value || 'auto', mh: String($('#maxh').value || '').trim(), kf: $('#konf').checked });
 const sameSet = (a, b) => { const x = [...new Set(a.map(v => v.toLowerCase()))].sort().join(','), y = [...new Set(b.map(v => v.toLowerCase()))].sort().join(','); return x === y; };
 function roomData(d) {
-  const r = { n: clean(d.querySelector('.rn').value), k: String(d.querySelector('.rk').value || '').trim(), own: d.querySelector('.ro').checked };
+  const r = { n: clean(d.querySelector('.rn').value), k: String(d.querySelector('.rk').value || '').trim(), t: d.querySelector('.rt').value || 'zasedacka', own: d.querySelector('.ro').checked };
   const D = defRules(); r.eff = { ...D }; r.diff = [];
   if (r.own) {
     const o = { spr: mails(d.querySelector('.rsp').value), sch: (d.querySelector('.ovp input[type=radio]:checked') || {}).value || D.sch, mh: String(d.querySelector('.rmh').value || '').trim(), kf: d.querySelector('.rkf').checked };
@@ -338,9 +341,11 @@ function build() {
   if ($('#konf').checked) L.push('Souběžné rezervace: povoleny');
   if (clean($('#pozn').value)) L.push(`Poznámka: ${clean($('#pozn').value)}`);
   L.push('', '=== ZASEDAČKY (název; kapacita) ===');
+  const TYL = { auto: 'Auto', parkovani: 'Parkovací místo', jine: 'Jiné' };
   rs.forEach(r => {
-    if (!(r.own && r.diff.length)) { L.push(`${r.n}; ${r.k}`.trim()); return; }
-    L.push(`${r.n}; ${r.k} – JINÁ PRAVIDLA NEŽ VÝCHOZÍ:`);
+    const ty = TYL[r.t] ? [`   Typ: ${TYL[r.t]}`] : [];
+    if (!(r.own && r.diff.length)) { L.push(`${r.n}; ${r.k}`.trim(), ...ty); return; }
+    L.push(`${r.n}; ${r.k} – JINÁ PRAVIDLA NEŽ VÝCHOZÍ:`, ...ty);
     if (r.diff.includes('spr')) L.push(`   Správci: ${r.eff.spr.join(', ') || '(žádní)'}`);
     if (r.diff.includes('sch')) L.push(`   Potvrzení rezervace: ${r.eff.sch === 'rucne' ? 'schvaluje člověk (správci této místnosti)' : 'automaticky'}`);
     if (r.diff.includes('mh')) L.push(`   Nejdelší schůzka (h): ${r.eff.mh || '72'}`);
@@ -353,7 +358,8 @@ function update() {
   $('#nazev').disabled = !vl; $('#adrVN').disabled = !vl; if (!vl) $('#adrVN').checked = false;
   const pob = pobName(), adr = adrStr(), m = clean($('#mesto').value);
   const unk = m && !OBK.has(nk(m)) ? `<br><span style="color:var(--red)">${esc(t.unknownObec)}</span>` : '';
-  const dispN = ($$('.rn').map(i => clean(i.value)).find(Boolean) || (lang === 'sk' ? 'Zasadačka' : 'Zasedačka')) + ' – ' + pob + (vl && $('#adrVN').checked && adr ? ` (${adr})` : '');
+  const r0 = $$('.room').map(roomData).find(r => r.n), dispN = r0 && r0.t === 'jine' ? r0.n : ((r0 && r0.n) || (lang === 'sk' ? 'Zasadačka' : 'Zasedačka')) + ' – ' + pob + (vl && $('#adrVN').checked && adr ? ` (${adr})` : '');
+  $$('.room').forEach(d => { d.querySelector('.rjh').hidden = d.querySelector('.rt').value !== 'jine'; });
   $('#namePrev').innerHTML = pob ? `${esc(t.prevName)}: <b>${esc(pob)}</b><br>${esc(t.prevRoom)}: <b>${esc(dispN)}</b><br><b>(${esc(t.prevOrf.replace('{n}', dispN))})</b>${unk}` : esc(t.prevEmpty) + unk;
   $$('.room').forEach(d => {
     const own = d.querySelector('.ro').checked, p = d.querySelector('.ovp'); p.hidden = !own; if (!own) return;
@@ -374,7 +380,7 @@ const olSet = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };
 function renderOL() {
   const t = T[lang], body = $('#olBody'); if (!body) return;
   const sit = $('#sit').value, m = clean($('#mesto').value), rl = rlName(), pob = pobName(), adr = adrStr(), vl = $('#vlastni').checked;
-  const disp = n => n + ' – ' + pob + (vl && $('#adrVN').checked && adr ? ` (${adr})` : '');
+  const disp = (n, ty) => ty === 'jine' ? n : n + ' – ' + pob + (vl && $('#adrVN').checked && adr ? ` (${adr})` : '');
   const rs = $$('.room').map(roomData).filter(r => r.n);
   if (olRoom >= rs.length) olRoom = 0;
   $$('[data-oltab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.oltab === olTab)));
@@ -392,13 +398,13 @@ function renderOL() {
         : `<div class="g">${esc(t.owAll)}</div>${cities.map(c => c === sit ? `<button type="button" class="it hi" data-olcity="1">${esc(c)}<span aria-hidden="true">›</span></button>` : `<div class="it off">${esc(c)}<span aria-hidden="true">›</span></div>`).join('')}`}</div>` : ''}
       <div class="row2"><div>${esc(t.owKap)}<span>${esc(t.owAny)}…</span></div><div>${esc(t.owPod)}<span>${esc(t.owAny)}…</span></div></div>
       <div class="lbl" style="padding-top:4px">${esc(t.owFn)}</div><div class="dd" style="cursor:default;color:#616161">${esc(t.owFnNo)}<span aria-hidden="true">⌄</span></div>
-      <div class="sec">${!rl ? `<p class="empty">${esc(t.owEmpty)}</p>` : !sel ? `<p class="empty">${esc(t.owPick)}</p>` : `<b>${esc(t.owIn)} ${esc(rl)}</b>${rs.length ? rs.map((r, i) => `<div class="rm" data-olroom="${i}" title="${esc(t.olTabCal)}">${ico}<div><div class="rn">${esc(disp(r.n))}</div><div class="meta"><span class="ok">◷ ${esc(t.owFree)}</span>${r.k ? `<span>👤 ${esc(r.k)}</span>` : ''}<span>⌖ ${esc(sit)}</span></div></div></div>`).join('') : `<p class="empty">${esc(t.owNoRoom)}</p>`}`}</div>
+      <div class="sec">${!rl ? `<p class="empty">${esc(t.owEmpty)}</p>` : !sel ? `<p class="empty">${esc(t.owPick)}</p>` : `<b>${esc(t.owIn)} ${esc(rl)}</b>${rs.length ? rs.map((r, i) => `<div class="rm" data-olroom="${i}" title="${esc(t.olTabCal)}">${ico}<div><div class="rn">${esc(disp(r.n, r.t))}</div><div class="meta"><span class="ok">◷ ${esc(t.owFree)}</span>${r.k ? `<span>👤 ${esc(r.k)}</span>` : ''}<span>⌖ ${esc(sit)}</span></div></div></div>`).join('') : `<p class="empty">${esc(t.owNoRoom)}</p>`}`}</div>
     </div>`);
   } else {
     const r = rs[olRoom], who = clean($('#zName').value) || (lang === 'sk' ? 'Ján Novák' : 'Jan Novák'), d = new Date();
     const hrs = [9, 10, 11, 12, 13, 14];
     olSet(body, `<div class="ow">
-      <div class="owh"><b style="font-size:17px">${r ? esc(disp(r.n)) : esc(t.owNoRoom)}</b></div>
+      <div class="owh"><b style="font-size:17px">${r ? esc(disp(r.n, r.t)) : esc(t.owNoRoom)}</b></div>
       ${rs.length > 1 ? `<div style="padding:0 18px 6px;display:flex;gap:6px;flex-wrap:wrap">${rs.map((x, i) => `<button type="button" class="dd" style="width:auto;margin:0;padding:4px 10px;font-size:13px${i === olRoom ? ';border-color:#0f6cbd;color:#0f6cbd' : ''}" data-olroom="${i}">${esc(x.n)}${x.own && x.diff.length ? ' ⚙' : ''}</button>`).join('')}</div>` : ''}
       <div style="padding:2px 18px;font-size:13px;color:#616161">${esc(t.calDay)} · ${d.toLocaleDateString(lang === 'sk' ? 'sk-SK' : 'cs-CZ', { weekday: 'long', day: 'numeric', month: 'numeric' })}</div>
       <div class="cal"><div class="day">${hrs.map(h => `<div class="h">${h}:00</div>`).join('')}<div class="lane">
