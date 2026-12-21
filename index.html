@@ -151,6 +151,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
       </div>
     </div>
     <div class="f" style="max-width:320px"><label class="l" for="maxh"><span data-t="maxh"></span> <span class="opt" data-t="optional"></span></label><input type="number" id="maxh" min="1" max="1440" inputmode="numeric" placeholder="72"><span class="hint" data-t="maxhHint"></span></div>
+    <div class="f"><span class="l" style="font-size:14px;font-weight:600" data-t="konf"></span><label class="chk"><input type="checkbox" id="konf"><span data-t="konfChk"></span></label><span class="hint" data-t="konfHint"></span></div>
     <div class="f"><label class="l" for="pozn"><span data-t="pozn"></span> <span class="opt" data-t="optional"></span></label><textarea id="pozn"></textarea></div>
   </section>
 
@@ -204,7 +205,7 @@ cs: {
  kapHint: 'Kapacita je jen informativní – zobrazí se u místnosti, ale systém počet lidí nehlídá.',
  s4: 'Výchozí pravidla pro místnosti', s4sub: 'Platí pro všechny místnosti pobočky. Pokud má některá místnost mít jiná pravidla (jiného správce, ruční schvalování…), zaškrtnete to v dalším kroku přímo u ní.', spravci: 'Správci místností (e-maily)', spravciHint: 'Správci mohou upravovat a rušit rezervace místností. Jak přidat místnost, najdete v návodu na wiki. Více e-mailů oddělte čárkou nebo novým řádkem.',
  schval: 'Potvrzování rezervací', auto: 'Automaticky', autoHint: 'Volný termín se potvrdí hned, obsazený se odmítne.', rucne: 'Ručně – schvalují správci', rucneHint: 'Každou rezervaci musí potvrdit některý ze správců.',
- maxh: 'Nejdelší možná schůzka (hodiny)', maxhHint: 'Nevyplněno = 72 hodin.', pozn: 'Poznámka',
+ maxh: 'Nejdelší možná schůzka (hodiny)', maxhHint: 'Nevyplněno = 72 hodin.', konf: 'Souběžné rezervace', konfChk: 'Povolit překrývající se rezervace', konfHint: 'Místnost přijme i schůzku v čase, kdy už je obsazená – hodí se pro sdílený prostor, kam se vejde víc skupin najednou. Nezaškrtnuto = obsazený termín se automaticky odmítne (výchozí nastavení Microsoftu).', pozn: 'Poznámka',
  s5: 'Nastavujeme jednotně pro všechny', s5sub: 'Tyto věci nevyplňujete – platí pro všechny místnosti v síti.',
  i1: 'Kdo si může místnost rezervovat', p1: 'Kdokoli z firmy', i1h: '(Bude možné změnit, až se správa zasedaček přesune do Orfea.)', i2: 'Co ostatní uvidí v kalendáři místnosti', p2: 'Kdo rezervoval', i2h: 'Jak přidat místnost, najdete', i2hLink: 'na wiki', i3: 'Kdo vidí podrobnosti pozvánky', p3: 'Jen pozvaní', i4: 'Opakované schůzky', p4: 'Povoleno', brand: 'Zasedací místnosti',
  s6: 'Odeslání', st1: 'Zkontrolujte text níže.', st2: 'Klikněte na Kopírovat text a vložte ho do nového e-mailu (nebo použijte Otevřít v Outlooku).', st3: 'Pošlete e-mail na adresu níže.',
@@ -215,9 +216,9 @@ cs: {
  olTitle: 'Náhled v Outlooku', olSub: 'Takhle kolegové najdou vaše místnosti při plánování schůzky (Místnosti / Vyhledávač místností). Mění se podle toho, co vyplníte – klikejte.', olTabFind: 'Vyhledávač místností', olTabCal: 'Kalendář místnosti',
  owFind: 'Vyhledávač místností', owBud: 'Budova', owClr: 'Vymazat filtry', owKap: 'Kapacita', owPod: 'Podlaží', owAny: 'Libovolná', owFn: 'Funkce', owFnNo: 'Žádné funkce nejsou k dispozici.', owRecent: 'Budovy v poslední době', owAll: 'Všechna města', owIn: 'Konferenční místnosti v:', owFree: 'K dispozici', owPick: 'Vyberte budovu', owNoRoom: 'Zatím žádná místnost – přidejte ji ve formuláři.', owEmpty: 'Vyplňte město a ulici – pak se tu objeví vaše budova.',
  calDay: 'Dnes', calWho: 'Rezervace kolegy', calYou: 'Vaše schůzka', calHint: 'Ostatní uvidí jen jméno toho, kdo místnost rezervoval – předmět schůzky vidí jen pozvaní.',
- ovChk: 'Jiná pravidla než výchozí', ovSpr: 'Správci této místnosti', ovSprHint: 'U této místnosti nahradí výchozí správce. Necháte-li prázdné, budou bez správce.', ovSame: 'Zatím stejné jako výchozí – upravte, co má být u této místnosti jinak.', ovDiff: 'Jinak než výchozí: ', ovK: { spr: 'správci', sch: 'potvrzování', mh: 'nejdelší schůzka' }, ovTag: 'vlastní pravidla', eRoomSpr: 'správce u místnosti s ručním schvalováním: ', eRoomBad: 'neplatný e-mail u místnosti ', eRoomMax: 'nejdelší schůzku (celé číslo) u místnosti ',
+ ovChk: 'Jiná pravidla než výchozí', ovSpr: 'Správci této místnosti', ovSprHint: 'U této místnosti nahradí výchozí správce. Necháte-li prázdné, budou bez správce.', ovSame: 'Zatím stejné jako výchozí – upravte, co má být u této místnosti jinak.', ovDiff: 'Jinak než výchozí: ', ovK: { spr: 'správci', sch: 'potvrzování', mh: 'nejdelší schůzka', kf: 'souběžné rezervace' }, ovTag: 'vlastní pravidla', eRoomSpr: 'správce u místnosti s ručním schvalováním: ', eRoomBad: 'neplatný e-mail u místnosti ', eRoomMax: 'nejdelší schůzku (celé číslo) u místnosti ',
  prevOrf: 'Pokud v Orfeus Office vyberete zasedačku jako místo schůzky, odešle se tento název i klientovi: „{n}“.', olOcc: 'Jak si zobrazit obsazenost (rezervace) konkrétní místnosti:', olOccLink: 'návod na wiki', olOrf: 'Orfeus Office zatím nemá funkci na zobrazení obsazenosti místností – použijte Outlook.',
- olNote1: 'Ve skutečném Outlooku se nové místnosti objeví až do 72 hodin po nastavení.', olNoteMe: 'Vaše budova', olManual: 'Rezervace se potvrdí až po schválení správcem.', olAuto: 'Volný termín se potvrdí hned.', olMax: 'Nejdelší schůzka: {h} h.'
+ olNote1: 'Ve skutečném Outlooku se nové místnosti objeví až do 72 hodin po nastavení.', olNoteMe: 'Vaše budova', olManual: 'Rezervace se potvrdí až po schválení správcem.', olAuto: 'Volný termín se potvrdí hned.', olMax: 'Nejdelší schůzka: {h} h.', olKonf: 'Místnost přijme i rezervaci v čase, kdy už je obsazená.'
 },
 sk: {
  title: 'Žiadosť o zasadacie miestnosti', intro: 'Vyplňte údaje o pobočke a miestnostiach. Na konci sa vytvorí text, ktorý skopírujete do e-mailu a pošlete nám. Nič sa nikam neodosiela ani neukladá.',
@@ -229,7 +230,7 @@ sk: {
  kapHint: 'Kapacita je len informatívna – zobrazí sa pri miestnosti, ale systém počet ľudí nestráži.',
  s4: 'Predvolené pravidlá pre miestnosti', s4sub: 'Platia pre všetky miestnosti pobočky. Ak má niektorá miestnosť mať iné pravidlá (iného správcu, ručné schvaľovanie…), zaškrtnete to v ďalšom kroku priamo pri nej.', spravci: 'Správcovia miestností (e-maily)', spravciHint: 'Správcovia môžu upravovať a rušiť rezervácie miestností. Ako pridať miestnosť, nájdete v návode na wiki. Viac e-mailov oddeľte čiarkou alebo novým riadkom.',
  schval: 'Potvrdzovanie rezervácií', auto: 'Automaticky', autoHint: 'Voľný termín sa potvrdí hneď, obsadený sa odmietne.', rucne: 'Ručne – schvaľujú správcovia', rucneHint: 'Každú rezerváciu musí potvrdiť niektorý zo správcov.',
- maxh: 'Najdlhšia možná schôdzka (hodiny)', maxhHint: 'Nevyplnené = 72 hodín.', pozn: 'Poznámka',
+ maxh: 'Najdlhšia možná schôdzka (hodiny)', maxhHint: 'Nevyplnené = 72 hodín.', konf: 'Súbežné rezervácie', konfChk: 'Povoliť prekrývajúce sa rezervácie', konfHint: 'Miestnosť prijme aj schôdzku v čase, keď je už obsadená – hodí sa pre zdieľaný priestor, kam sa zmestí viac skupín naraz. Nezaškrtnuté = obsadený termín sa automaticky odmietne (predvolené nastavenie Microsoftu).', pozn: 'Poznámka',
  s5: 'Nastavujeme jednotne pre všetkých', s5sub: 'Tieto veci nevypĺňate – platia pre všetky miestnosti v sieti.',
  i1: 'Kto si môže miestnosť rezervovať', p1: 'Ktokoľvek z firmy', i1h: '(Bude možné zmeniť, až keď sa správa zasadačiek presunie do Orfea.)', i2: 'Čo ostatní uvidia v kalendári miestnosti', p2: 'Kto rezervoval', i2h: 'Ako pridať miestnosť, nájdete', i2hLink: 'na wiki', i3: 'Kto vidí podrobnosti pozvánky', p3: 'Len pozvaní', i4: 'Opakované schôdzky', p4: 'Povolené', brand: 'Zasadacie miestnosti',
  s6: 'Odoslanie', st1: 'Skontrolujte text nižšie.', st2: 'Kliknite na Kopírovať text a vložte ho do nového e-mailu (alebo použite Otvoriť v Outlooku).', st3: 'Pošlite e-mail na adresu nižšie.',
@@ -240,9 +241,9 @@ sk: {
  olTitle: 'Náhľad v Outlooku', olSub: 'Takto kolegovia nájdu vaše miestnosti pri plánovaní schôdzky (Miestnosti / Vyhľadávač miestností). Mení sa podľa toho, čo vyplníte – klikajte.', olTabFind: 'Vyhľadávač miestností', olTabCal: 'Kalendár miestnosti',
  owFind: 'Vyhľadávač miestností', owBud: 'Budova', owClr: 'Vymazať filtre', owKap: 'Kapacita', owPod: 'Poschodie', owAny: 'Ľubovoľná', owFn: 'Funkcie', owFnNo: 'Nie sú k dispozícii žiadne funkcie.', owRecent: 'Nedávne budovy', owAll: 'Všetky mestá', owIn: 'Konferenčné miestnosti v:', owFree: 'K dispozícii', owPick: 'Vyberte budovu', owNoRoom: 'Zatiaľ žiadna miestnosť – pridajte ju vo formulári.', owEmpty: 'Vyplňte mesto a ulicu – potom sa tu objaví vaša budova.',
  calDay: 'Dnes', calWho: 'Rezervácia kolegu', calYou: 'Vaša schôdzka', calHint: 'Ostatní uvidia len meno toho, kto miestnosť rezervoval – predmet schôdzky vidia len pozvaní.',
- ovChk: 'Iné pravidlá ako predvolené', ovSpr: 'Správcovia tejto miestnosti', ovSprHint: 'Pri tejto miestnosti nahradí predvolených správcov. Ak necháte prázdne, bude bez správcu.', ovSame: 'Zatiaľ rovnaké ako predvolené – upravte, čo má byť pri tejto miestnosti inak.', ovDiff: 'Inak ako predvolené: ', ovK: { spr: 'správcovia', sch: 'potvrdzovanie', mh: 'najdlhšia schôdzka' }, ovTag: 'vlastné pravidlá', eRoomSpr: 'správcu pri miestnosti s ručným schvaľovaním: ', eRoomBad: 'neplatný e-mail pri miestnosti ', eRoomMax: 'najdlhšiu schôdzku (celé číslo) pri miestnosti ',
+ ovChk: 'Iné pravidlá ako predvolené', ovSpr: 'Správcovia tejto miestnosti', ovSprHint: 'Pri tejto miestnosti nahradí predvolených správcov. Ak necháte prázdne, bude bez správcu.', ovSame: 'Zatiaľ rovnaké ako predvolené – upravte, čo má byť pri tejto miestnosti inak.', ovDiff: 'Inak ako predvolené: ', ovK: { spr: 'správcovia', sch: 'potvrdzovanie', mh: 'najdlhšia schôdzka', kf: 'súbežné rezervácie' }, ovTag: 'vlastné pravidlá', eRoomSpr: 'správcu pri miestnosti s ručným schvaľovaním: ', eRoomBad: 'neplatný e-mail pri miestnosti ', eRoomMax: 'najdlhšiu schôdzku (celé číslo) pri miestnosti ',
  prevOrf: 'Ak v Orfeus Office vyberiete zasadačku ako miesto schôdzky, odošle sa tento názov aj klientovi: „{n}“.', olOcc: 'Ako si zobraziť obsadenosť (rezervácie) konkrétnej miestnosti:', olOccLink: 'návod na wiki', olOrf: 'Orfeus Office zatiaľ nemá funkciu na zobrazenie obsadenosti miestností – použite Outlook.',
- olNote1: 'V skutočnom Outlooku sa nové miestnosti zobrazia až do 72 hodín po nastavení.', olNoteMe: 'Vaša budova', olManual: 'Rezervácia sa potvrdí až po schválení správcom.', olAuto: 'Voľný termín sa potvrdí hneď.', olMax: 'Najdlhšia schôdzka: {h} h.'
+ olNote1: 'V skutočnom Outlooku sa nové miestnosti zobrazia až do 72 hodín po nastavení.', olNoteMe: 'Vaša budova', olManual: 'Rezervácia sa potvrdí až po schválení správcom.', olAuto: 'Voľný termín sa potvrdí hneď.', olMax: 'Najdlhšia schôdzka: {h} h.', olKonf: 'Miestnosť prijme aj rezerváciu v čase, keď je už obsadená.'
 }};
 let lang = 'cs';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -265,6 +266,7 @@ function addRoom(name = '', kap = '') {
         <div class="f"><span class="l" style="font-size:14px;font-weight:600" data-t="schval">${T[lang].schval}</span>
           <div class="radio"><label><input type="radio" name="${id}c" value="auto"><span data-t="auto">${T[lang].auto}</span></label><label><input type="radio" name="${id}c" value="rucne"><span data-t="rucne">${T[lang].rucne}</span></label></div></div>
         <div class="f" style="max-width:320px"><label class="l" for="${id}h" data-t="maxh">${T[lang].maxh}</label><input type="number" id="${id}h" class="rmh" min="1" max="1440" inputmode="numeric" placeholder="72"></div>
+        <div class="f"><span class="l" style="font-size:14px;font-weight:600" data-t="konf">${T[lang].konf}</span><label class="chk"><input type="checkbox" class="rkf"><span data-t="konfChk">${T[lang].konfChk}</span></label></div>
       </div></div>`;
   d.querySelector('.rn').value = name; d.querySelector('.rk').value = kap;
   $('#rooms').appendChild(d); return d;
@@ -285,16 +287,17 @@ function pobName() {
   return a ? a + (p ? ` (${p})` : '') : '';
 }
 // ---------- pravidla: výchozí + vlastní u místnosti (jako v Generátoru – liší se jen to, co se změní) ----------
-const defRules = () => ({ spr: mails($('#spravci').value), sch: ($('input[name=schval]:checked') || {}).value || 'auto', mh: String($('#maxh').value || '').trim() });
+const defRules = () => ({ spr: mails($('#spravci').value), sch: ($('input[name=schval]:checked') || {}).value || 'auto', mh: String($('#maxh').value || '').trim(), kf: $('#konf').checked });
 const sameSet = (a, b) => { const x = [...new Set(a.map(v => v.toLowerCase()))].sort().join(','), y = [...new Set(b.map(v => v.toLowerCase()))].sort().join(','); return x === y; };
 function roomData(d) {
   const r = { n: clean(d.querySelector('.rn').value), k: String(d.querySelector('.rk').value || '').trim(), own: d.querySelector('.ro').checked };
   const D = defRules(); r.eff = { ...D }; r.diff = [];
   if (r.own) {
-    const o = { spr: mails(d.querySelector('.rsp').value), sch: (d.querySelector('.ovp input[type=radio]:checked') || {}).value || D.sch, mh: String(d.querySelector('.rmh').value || '').trim() };
+    const o = { spr: mails(d.querySelector('.rsp').value), sch: (d.querySelector('.ovp input[type=radio]:checked') || {}).value || D.sch, mh: String(d.querySelector('.rmh').value || '').trim(), kf: d.querySelector('.rkf').checked };
     if (!sameSet(o.spr, D.spr)) r.diff.push('spr');
     if (o.sch !== D.sch) r.diff.push('sch');
     if ((o.mh || '72') !== (D.mh || '72')) r.diff.push('mh');
+    if (o.kf !== D.kf) r.diff.push('kf');
     r.eff = o;
   }
   return r;
@@ -302,7 +305,7 @@ function roomData(d) {
 function fillOwn(d) { // při zaškrtnutí předvyplní výchozí hodnoty, ať se jen upraví rozdíl
   const D = defRules(); d.querySelector('.rsp').value = D.spr.join(', ');
   const rb = d.querySelector(`.ovp input[value="${D.sch}"]`); if (rb) rb.checked = true;
-  d.querySelector('.rmh').value = D.mh; d.dataset.filled = '1';
+  d.querySelector('.rmh').value = D.mh; d.querySelector('.rkf').checked = D.kf; d.dataset.filled = '1';
 }
 function build() {
   const t = T[lang], E = [], vl = $('#vlastni').checked, spr = mails($('#spravci').value), rucne = $('input[name=schval]:checked').value === 'rucne';
@@ -332,6 +335,7 @@ function build() {
   L.push(`Potvrzení rezervace: ${rucne ? 'schvaluje člověk (správci)' : 'automaticky'}`);
   if (rucne && spr.length) L.push(`Schvalovatelé: ${spr.join(', ')}`);
   if (mh) L.push(`Nejdelší schůzka (h): ${mh}`);
+  if ($('#konf').checked) L.push('Souběžné rezervace: povoleny');
   if (clean($('#pozn').value)) L.push(`Poznámka: ${clean($('#pozn').value)}`);
   L.push('', '=== ZASEDAČKY (název; kapacita) ===');
   rs.forEach(r => {
@@ -340,6 +344,7 @@ function build() {
     if (r.diff.includes('spr')) L.push(`   Správci: ${r.eff.spr.join(', ') || '(žádní)'}`);
     if (r.diff.includes('sch')) L.push(`   Potvrzení rezervace: ${r.eff.sch === 'rucne' ? 'schvaluje člověk (správci této místnosti)' : 'automaticky'}`);
     if (r.diff.includes('mh')) L.push(`   Nejdelší schůzka (h): ${r.eff.mh || '72'}`);
+    if (r.diff.includes('kf')) L.push(`   Souběžné rezervace: ${r.eff.kf ? 'povoleny' : 'nepovoleny'}`);
   });
   return { E, text: L.join('\n'), subj: t.subj + (pobName() || '…') };
 }
@@ -405,7 +410,7 @@ function renderOL() {
   }
   const cr = olTab === 'cal' && rs[olRoom] && rs[olRoom].own && rs[olRoom].diff.length ? rs[olRoom] : null, R = cr ? cr.eff : defRules();
   const rucne = R.sch === 'rucne', mh = R.mh || '72';
-  olSet($('#olNote'), `${cr ? `<b>${esc(cr.n)} – ${esc(t.ovTag)}:</b> ` : ''}${esc(rucne ? t.olManual : t.olAuto)} ${esc(t.olMax.replace('{h}', mh))}<br>${esc(t.olNote1)}`);
+  olSet($('#olNote'), `${cr ? `<b>${esc(cr.n)} – ${esc(t.ovTag)}:</b> ` : ''}${esc(rucne ? t.olManual : t.olAuto)} ${esc(t.olMax.replace('{h}', mh))}${R.kf ? ' ' + esc(t.olKonf) : ''}<br>${esc(t.olNote1)}`);
 }
 document.addEventListener('click', e => {
   const tb = e.target.closest('[data-oltab]'); if (tb) { olTab = tb.dataset.oltab; olOpen = false; renderOL(); return; }
