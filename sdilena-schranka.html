@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Žádost o sdílenou schránku</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f8;--card:#fff;--ink:#1e272d;--mute:#8b969d;--line:#e5e8ea;--accent:#00a8b5;--accentD:#0093a0;--tint:#e3f6f8;--row:#f7f8f8;--red:#e5262f;--ok:#00a8b5;--pill:#eef0f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08);height:64px;display:flex;align-items:center;padding:0 24px;gap:12px}
+.top .brand{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;font-size:19px}
+.top .brand svg{width:30px;height:30px}
+.top .sp{flex:1}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:26px;font-weight:500;line-height:1.25;margin:0 0 6px}
+header p{margin:0;color:var(--mute);max-width:620px;font-size:15px}
+.lang{display:flex;background:var(--pill);border-radius:20px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--mute);padding:5px 14px;border-radius:16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:16px}
+.card h2{font-size:18px;font-weight:500;margin:0 0 2px}
+.card>.sub{color:var(--mute);font-size:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.grid .f{margin-bottom:0}
+label.l,.l{font-size:14px;font-weight:500;color:var(--ink)}
+.opt{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);background:var(--pill);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+input[type=text],input[type=email],input[type=number],select,textarea{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:#cfd5d8}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:disabled{background:var(--row);color:var(--mute)}
+.hint{font-size:13px;color:var(--mute)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;margin:8px 0}
+.chk input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.radio{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.radio label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;border-top:1px solid var(--line)}
+.radio label:first-child{border-top:0}
+.radio input{margin-top:4px;accent-color:var(--accent)}
+.radio label:has(input:checked){background:var(--tint)}
+.radio small{display:block;color:var(--mute);font-size:13px}
+.room{display:grid;grid-template-columns:1fr 170px 110px 44px;grid-template-areas:'n t k x' 'h h h h';gap:12px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.room>.f:nth-child(1){grid-area:n}.room>.rtw{grid-area:t}.room>.f.rkw{grid-area:k}.room>.del{grid-area:x}.room>.rjh{grid-area:h;margin:-4px 0 0;font-size:13px;color:var(--mute)}.room>.rjh[hidden]{display:none}.room select.rt{width:100%}
+.room:first-child{border-top:0;padding-top:0}
+.room .f{margin:0}
+.room .ovw{grid-column:1/-1;margin-top:-2px}.room .ovw .chk{margin:0;font-size:14px}
+.ovp{margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;background:var(--row)}
+.ovp .f{margin:0 0 12px}.ovp .f:last-child{margin-bottom:0}.ovp textarea{min-height:56px}.ovp .radio label{padding:9px 12px;background:#fff}.ovp .radio label:has(input:checked){background:var(--tint)}
+.ovp .same{font-size:13px;color:var(--mute);margin:0 0 10px}.ovp .diff{font-size:13px;color:var(--accentD);margin:0 0 10px;font-weight:500}
+.ovtag{display:inline-block;font-size:12px;font-weight:500;color:var(--accentD);background:var(--tint);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.del{height:44px;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;cursor:pointer;font-size:20px}
+.del:hover{color:var(--red);border-color:var(--red)}
+.btn{font:inherit;font-size:15px;font-weight:500;border-radius:6px;padding:10px 18px;cursor:pointer;border:1px solid var(--accent);background:#fff;color:var(--accent)}
+.btn:hover{background:var(--tint)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accentD)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:#fff}
+.btn.primary:disabled{background:var(--accent)}
+#addRoom{margin-top:12px}
+.prev{background:var(--row);border-left:3px solid var(--accent);border-radius:4px;padding:10px 14px;font-size:14px;margin-top:10px}
+.prev b{font-weight:500}
+.rows{border-top:1px solid var(--line);margin:0 -24px -24px}
+.obac{position:fixed;z-index:1000;max-height:280px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:4px 0;font-size:14px}
+.obac .g{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;padding:8px 12px 4px;position:sticky;top:-4px;background:#fff}
+.obac .it{padding:5px 12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.obac .it span{color:var(--mute);font-size:12px}.obac .it:hover,.obac .it.on{background:var(--tint)}
+.rhint{display:block;margin-top:3px;font-size:13px;color:var(--mute)}.rhint a{color:var(--accentD);font-weight:500}.rnote{color:var(--ink);font-weight:700}
+.rows .r{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.rows .r:nth-child(odd){background:var(--row)}
+.rows .r:last-child{border-bottom:0;border-radius:0 0 8px 8px}
+.pill{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;border-radius:14px;padding:4px 12px;background:var(--pill);color:var(--mute);white-space:nowrap}
+.pill.on{background:var(--tint);color:var(--accent)}
+.errs{border-left:3px solid var(--red);background:#fdf1f1;border-radius:4px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.errs ul{margin:4px 0 0;padding-left:18px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--row);border:1px solid var(--line);border-radius:6px;padding:14px;font:14px/1.55 ui-monospace,Consolas,monospace;margin:0 0 14px;max-height:420px;overflow:auto}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.to{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:15px}
+.to>span:first-child{width:72px;color:var(--mute)}
+.to code{font:500 14px ui-monospace,Consolas,monospace;background:var(--pill);padding:5px 10px;border-radius:6px}
+.to .btn{padding:6px 12px;font-size:14px}
+.subjrow{align-items:flex-start}.subjrow>span:first-child{padding-top:2px}
+.subjw{flex:1;min-width:220px}.subjhint{margin:0 0 6px;font-size:14px;color:var(--mute);line-height:1.45}
+.subjline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ok{color:var(--accent);font-size:14px;font-weight:500}
+.steps{margin:0 0 16px;padding-left:20px}
+footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
+
+.addr{display:flex;align-items:stretch}.addr input{border-radius:6px 0 0 6px}.addr span{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0;background:var(--row);color:var(--mute);font-size:15px;white-space:nowrap}
+.gen{font:500 15px ui-monospace,Consolas,monospace;background:var(--tint);color:var(--accentD);border-radius:6px;padding:10px 12px}
+.sub2[hidden]{display:none}.sub2{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;background:var(--row)}.sub2 .f:last-child{margin-bottom:0}
+.dl{display:grid;grid-template-columns:1fr auto auto 44px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.dl:first-child{border-top:0;padding-top:0}
+.dl .chk{margin:0;font-size:14px;white-space:nowrap}.dl .chk input:disabled+span{color:var(--mute)}
+#addDel{margin-top:12px}
+.info{background:var(--tint);border-radius:6px;padding:12px 14px;font-size:14px}.info a{color:var(--accentD);font-weight:500}
+@media (max-width:560px){.dl{grid-template-columns:1fr 44px}.dl .chk{grid-column:1}h1{font-size:22px}.top{padding:0 16px}}
+.wikib{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:0 0 18px;font-size:15px}.wikib a{color:var(--accentD);font-weight:600}.home{color:var(--accent);text-decoration:none;font-size:14px;font-weight:500;margin-right:12px}.home:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 9l12 9 12-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span data-t="brand"></span></div><div class="sp"></div><a class="home" href="./" data-t="home"></a><div class="lang" role="group" aria-label="Jazyk"><button type="button" data-lang="cs" aria-pressed="true">CZ</button><button type="button" data-lang="sk" aria-pressed="false">SK</button></div></div>
+<div class="wrap">
+  <p class="wikib" role="note"><span aria-hidden="true">ℹ️</span><span><span data-t="wikiInfo"></span> <a href="https://wiki.partners.cz/cs/wiki/e-mail-jak-otevrit-schranku-delegata-sdilenou-schranku" target="_blank" rel="noopener" data-t="wikiLink"></a></span></p>
+  <header><div><h1 data-t="title"></h1><p data-t="intro"></p></div></header>
+
+  <section class="card">
+    <h2 data-t="s1"></h2><p class="sub" data-t="s1sub"></p>
+    <div class="grid">
+      <div class="f"><label class="l" for="zName" data-t="zName"></label><input type="text" id="zName" autocomplete="name"></div>
+      <div class="f"><label class="l" for="zMail" data-t="zMail"></label><input type="email" id="zMail" autocomplete="email" placeholder="jmeno.prijmeni@partners.cz"></div>
+      <div class="f"><label class="l" for="sit" data-t="sit"></label><select id="sit"><option value="Poradcovská síť">Poradcovská síť (CZ)</option><option value="Sprostredkovateľská sieť">Sprostredkovateľská sieť (SK)</option></select></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s2"></h2><p class="sub" data-t="s2sub"></p>
+    <div class="radio" role="radiogroup">
+      <label><input type="radio" name="typ" value="nova-jp" checked><span><span data-t="t1"></span><small data-t="t1h"></small></span></label>
+      <label><input type="radio" name="typ" value="nova-vl"><span><span data-t="t2"></span><small data-t="t2h"></small></span></label>
+      <label><input type="radio" name="typ" value="mig-st"><span><span data-t="t3"></span><small data-t="t3h"></small></span></label>
+      <label><input type="radio" name="typ" value="mig-nova"><span><span data-t="t4"></span><small data-t="t4h"></small></span></label>
+    </div>
+    <div class="sub2" id="b-jp"><span class="l" data-t="genL"></span><div class="gen" id="genAdr" style="margin-top:6px"></div><span class="hint" data-t="genHint"></span></div>
+    <div class="sub2" id="b-vl" hidden><div class="f"><label class="l" for="vlLoc" data-t="vlL"></label><div class="addr"><input type="text" id="vlLoc" autocomplete="off" placeholder="napr. pm.praha"><span class="dom"></span></div><span class="hint" data-t="vlHint"></span></div></div>
+    <div class="sub2" id="b-st" hidden><div class="f"><label class="l" for="stAdr" data-t="stL"></label><input type="email" id="stAdr" autocomplete="off" placeholder="pm.pobocka@partners.cz"><span class="hint" data-t="stHint"></span></div></div>
+    <div class="sub2" id="b-nv" hidden>
+      <div class="f"><label class="l" for="nvPuv" data-t="nvPuvL"></label><input type="email" id="nvPuv" autocomplete="off" placeholder="stara.adresa@partners.cz"></div>
+      <div class="f"><label class="l" for="nvLoc" data-t="nvNovL"></label><div class="addr"><input type="text" id="nvLoc" autocomplete="off"><span class="dom"></span></div><span class="hint" data-t="nvHint"></span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s3"></h2><p class="sub" data-t="s3sub"></p>
+    <div class="grid">
+      <div class="f"><label class="l" for="nazev" data-t="nazL"></label><input type="text" id="nazev" autocomplete="off"><span class="hint" data-t="nazHint"></span></div>
+      <div class="f"><label class="l" for="adv" data-t="advL"></label><input type="text" id="adv" autocomplete="off" inputmode="numeric" placeholder="12345"><span class="hint" data-t="advHint"></span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="s4"></h2><p class="sub" data-t="s4sub"></p>
+    <div id="dels"></div>
+    <button type="button" class="btn" id="addDel" data-t="addDel"></button>
+    <p class="info" style="margin:14px 0 0"><span data-t="faInfo"></span> <a href="https://wiki.partners.cz/cs/wiki/e-mail-jak-otevrit-schranku-delegata-sdilenou-schranku" target="_blank" rel="noopener" data-t="wiki"></a></p>
+    <div class="f" style="margin:16px 0 0"><label class="l" for="pozn"><span data-t="pozn"></span> <span class="opt" data-t="optional"></span></label><textarea id="pozn"></textarea></div>
+  </section>
+
+  <section class="card" id="out">
+    <h2 data-t="s6"></h2>
+    <ol class="steps"><li data-t="st1"></li><li data-t="st2"></li><li data-t="st3"></li></ol>
+    <div class="errs" id="errs" hidden></div>
+    <div class="to"><span data-t="komu"></span> <code>office365@partners.cz</code> <button type="button" class="btn" id="cpTo" data-t="cpTo"></button></div>
+    <div class="to subjrow"><span data-t="predmet"></span><div class="subjw"><p class="subjhint" data-t="subjHint"></p><div class="subjline"><code id="subj"></code> <button type="button" class="btn" id="cpSubj" data-t="cpSubj"></button></div></div></div>
+    <pre id="txt" tabindex="0"></pre>
+    <div class="acts"><button type="button" class="btn primary" id="cpTxt" data-t="cpTxt"></button><button type="button" class="btn" id="mail" data-t="mail"></button><span class="ok" id="okMsg" role="status"></span></div>
+  </section>
+  <footer data-t="foot"></footer>
+</div>
+<script>
+const TO = 'office365@partners.cz';
+const T = {
+cs: {
+ home: '← Rozcestník', wikiInfo: 'Informace k tomuto tématu najdete na wiki:', wikiLink: 'E-mail – jak otevřít schránku delegáta / sdílenou schránku',
+ brand: 'Sdílené schránky', title: 'Žádost o sdílenou schránku', intro: 'Vyplňte údaje o schránce a kdo do ní má mít přístup. Na konci se vytvoří text, který zkopírujete do e-mailu a pošlete nám. Nic se nikam neodesílá ani neukládá.',
+ s1: 'Kdo žádá', s1sub: 'Na tento e-mail vám pošleme potvrzení. Podle sítě se určí doména schránky.', zName: 'Jméno a příjmení', zMail: 'Pracovní e-mail', sit: 'Síť',
+ s2: 'O co žádáte', s2sub: 'Vyberte jednu možnost.',
+ t1: 'Nová schránka ve tvaru jméno.příjmení', t1h: 'Adresu vytvoříme z vašeho pracovního e-mailu (vše před zavináčem).',
+ t2: 'Nová schránka se speciálním tvarem adresy', t2h: 'Např. pm.praha@, asistent.novak@ – adresu si napíšete sami.',
+ t3: 'Migrace existující nepersonální schránky do Outlooku', t3h: 'Schránka už existuje (např. pm.pobocka@) a má fungovat v Outlooku se stejnou adresou.',
+ t4: 'Migrace do Outlooku s novou adresou', t4h: 'Schránku už máte, ale v Outlooku chcete jiný tvar adresy. Pošta ze staré adresy se bude přeposílat na novou.',
+ genL: 'Adresa schránky bude', genHint: 'Pokud chcete jiný tvar, vyberte Nová schránka se speciálním tvarem adresy.', genEmpty: 'Vyplňte nahoře pracovní e-mail.',
+ vlL: 'Požadovaná adresa', vlHint: 'Jen malá písmena bez diakritiky, čísla, tečka, pomlčka.',
+ stL: 'Adresa existující schránky', stHint: 'Adresa zůstane stejná, jen ji převedeme do Outlooku.',
+ nvPuvL: 'Současná (původní) adresa', nvNovL: 'Nová adresa v Outlooku', nvHint: 'Na starou adresu se bude pošta dál přeposílat na novou.',
+ s3: 'Schránka', s3sub: 'Jak se bude schránka jmenovat a komu patří.', nazL: 'Název schránky', nazHint: 'Zobrazí se v Outlooku, např. PM Praha nebo Asistent/asistenti poradce (celé jméno).', advL: 'Majitel schránky – Advisor ID', advHint: 'Advisor ID poradce, kterému schránka patří. U PM schránek a všeobecných schránek bez jména je majitelem pobočka, u kanceláří VCO.',
+ s4: 'Delegáti', s4sub: 'Kdo bude mít do schránky přístup. Uveďte i sebe, pokud ji máte používat.', dMail: 'E-mail delegáta', fa: 'Úplný přístup', sa: 'Odesílat jako schránka', addDel: '+ Přidat delegáta', remove: 'Odebrat delegáta',
+ faInfo: 'Úplný přístup = čtení a správa pošty ve schránce (má každý delegát). Odesílat jako = e-maily odejdou jménem schránky. Jak si schránku otevřít:', wiki: 'návod na wiki',
+ pozn: 'Poznámka', optional: 'nepovinné',
+ s6: 'Odeslání', st1: 'Zkontrolujte text níže.', st2: 'Klikněte na Kopírovat text a vložte ho do nového e-mailu (nebo použijte Otevřít v Outlooku).', st3: 'Pošlete e-mail na adresu níže.',
+ komu: 'Komu:', predmet: 'Předmět:', subjHint: 'Pokud jste nás už kontaktovali, pokračujte prosím v původním e-mailovém vlákně. V případě nové žádosti klidně zkopírujte tento předmět:', cpTo: 'Kopírovat adresu', cpSubj: 'Kopírovat předmět', cpTxt: 'Kopírovat text', mail: 'Otevřít v Outlooku', copied: 'Zkopírováno', mailLong: 'Text je dlouhý – vložte ho do e-mailu ručně (už je zkopírovaný).',
+ errHead: 'Ještě doplňte:', eName: 'jméno a příjmení', eMail: 'platný pracovní e-mail', eAdr: 'adresu schránky', eAdrBad: 'adresa může obsahovat jen malá písmena bez diakritiky, čísla, tečku a pomlčku', ePuv: 'současnou adresu schránky', eSame: 'nová adresa je stejná jako současná', eNaz: 'název schránky', eAdv: 'Advisor ID majitele', eDel: 'aspoň jednoho delegáta', eDelBad: 'neplatný e-mail delegáta: ', eDelSelf: 'delegát nemůže být sama schránka',
+ subj: 'Žádost o sdílenou schránku – ', foot: 'Formulář nic neukládá ani neodesílá – vše zůstává jen ve vašem prohlížeči, dokud text sami nepošlete e-mailem.'
+},
+sk: {
+ home: '← Rozcestník', wikiInfo: 'Informácie k tejto téme nájdete na wiki:', wikiLink: 'E-mail – ako otvoriť schránku delegáta / zdieľanú schránku',
+ brand: 'Zdieľané schránky', title: 'Žiadosť o zdieľanú schránku', intro: 'Vyplňte údaje o schránke a kto do nej má mať prístup. Na konci sa vytvorí text, ktorý skopírujete do e-mailu a pošlete nám. Nič sa nikam neodosiela ani neukladá.',
+ s1: 'Kto žiada', s1sub: 'Na tento e-mail vám pošleme potvrdenie. Podľa siete sa určí doména schránky.', zName: 'Meno a priezvisko', zMail: 'Pracovný e-mail', sit: 'Sieť',
+ s2: 'O čo žiadate', s2sub: 'Vyberte jednu možnosť.',
+ t1: 'Nová schránka v tvare meno.priezvisko', t1h: 'Adresu vytvoríme z vášho pracovného e-mailu (všetko pred zavináčom).',
+ t2: 'Nová schránka so špeciálnym tvarom adresy', t2h: 'Napr. pm.bratislava@, asistent.novak@ – adresu si napíšete sami.',
+ t3: 'Migrácia existujúcej nepersonálnej schránky do Outlooku', t3h: 'Schránka už existuje (napr. pm.pobocka@) a má fungovať v Outlooku s rovnakou adresou.',
+ t4: 'Migrácia do Outlooku s novou adresou', t4h: 'Schránku už máte, ale v Outlooku chcete iný tvar adresy. Pošta zo starej adresy sa bude preposielať na novú.',
+ genL: 'Adresa schránky bude', genHint: 'Ak chcete iný tvar, vyberte Nová schránka so špeciálnym tvarom adresy.', genEmpty: 'Vyplňte hore pracovný e-mail.',
+ vlL: 'Požadovaná adresa', vlHint: 'Len malé písmená bez diakritiky, čísla, bodka, pomlčka.',
+ stL: 'Adresa existujúcej schránky', stHint: 'Adresa zostane rovnaká, len ju prevedieme do Outlooku.',
+ nvPuvL: 'Súčasná (pôvodná) adresa', nvNovL: 'Nová adresa v Outlooku', nvHint: 'Zo starej adresy sa bude pošta naďalej preposielať na novú.',
+ s3: 'Schránka', s3sub: 'Ako sa bude schránka volať a komu patrí.', nazL: 'Názov schránky', nazHint: 'Zobrazí sa v Outlooku, napr. PM Bratislava alebo Asistent/asistenti poradcu (celé meno).', advL: 'Majiteľ schránky – Advisor ID', advHint: 'Advisor ID poradcu, ktorému schránka patrí. Pri SB schránkach a všeobecných schránkach bez mena je majiteľom pobočka, pri kanceláriách VCO.',
+ s4: 'Delegáti', s4sub: 'Kto bude mať do schránky prístup. Uveďte aj seba, ak ju máte používať.', dMail: 'E-mail delegáta', fa: 'Úplný prístup', sa: 'Odosielať ako schránka', addDel: '+ Pridať delegáta', remove: 'Odobrať delegáta',
+ faInfo: 'Úplný prístup = čítanie a správa pošty v schránke (má každý delegát). Odosielať ako = e-maily odídu menom schránky. Ako si schránku otvoriť:', wiki: 'návod na wiki',
+ pozn: 'Poznámka', optional: 'nepovinné',
+ s6: 'Odoslanie', st1: 'Skontrolujte text nižšie.', st2: 'Kliknite na Kopírovať text a vložte ho do nového e-mailu (alebo použite Otvoriť v Outlooku).', st3: 'Pošlite e-mail na adresu nižšie.',
+ komu: 'Komu:', predmet: 'Predmet:', subjHint: 'Ak ste nás už kontaktovali, pokračujte prosím v pôvodnom e-mailovom vlákne. V prípade novej žiadosti pokojne skopírujte tento predmet:', cpTo: 'Kopírovať adresu', cpSubj: 'Kopírovať predmet', cpTxt: 'Kopírovať text', mail: 'Otvoriť v Outlooku', copied: 'Skopírované', mailLong: 'Text je dlhý – vložte ho do e-mailu ručne (už je skopírovaný).',
+ errHead: 'Ešte doplňte:', eName: 'meno a priezvisko', eMail: 'platný pracovný e-mail', eAdr: 'adresu schránky', eAdrBad: 'adresa môže obsahovať len malé písmená bez diakritiky, čísla, bodku a pomlčku', ePuv: 'súčasnú adresu schránky', eSame: 'nová adresa je rovnaká ako súčasná', eNaz: 'názov schránky', eAdv: 'Advisor ID majiteľa', eDel: 'aspoň jedného delegáta', eDelBad: 'neplatný e-mail delegáta: ', eDelSelf: 'delegát nemôže byť samotná schránka',
+ subj: 'Žiadosť o zdieľanú schránku – ', foot: 'Formulár nič neukladá ani neodosiela – všetko zostáva len vo vašom prehliadači, kým text sami nepošlete e-mailom.'
+}};
+let lang = 'cs';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const strip = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '');
+const clean = s => String(s || '').replace(/[\r\n;]+/g, ' ').replace(/\s+/g, ' ').trim();
+const emailOk = s => /^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/i.test(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dom = () => $('#sit').value.startsWith('Sprostred') ? 'simplea.sk' : 'partners.cz';
+const loc = s => strip(String(s || '').trim().toLowerCase().split('@')[0]).replace(/\s+/g, '.');
+const locOk = s => /^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$/.test(s) && !/\.\./.test(s);
+const typ = () => ($('input[name=typ]:checked') || {}).value || 'nova-jp';
+let dn = 0;
+function addDel(mail = '') {
+  const id = 'd' + (++dn), d = document.createElement('div'); d.className = 'dl';
+  d.innerHTML = `<div class="f" style="margin:0"><label class="l sr" for="${id}" data-t="dMail" style="position:absolute;left:-9999px">${T[lang].dMail}</label><input type="email" id="${id}" class="dm" autocomplete="off" placeholder="${T[lang].dMail}"></div>
+    <label class="chk"><input type="checkbox" checked disabled><span data-t="fa">${T[lang].fa}</span></label>
+    <label class="chk"><input type="checkbox" class="dsa"><span data-t="sa">${T[lang].sa}</span></label>
+    <button type="button" class="del" aria-label="${T[lang].remove}" title="${T[lang].remove}">×</button>`;
+  d.querySelector('.dm').value = mail; $('#dels').appendChild(d); return d;
+}
+function applyLang(l) {
+  lang = l; document.documentElement.lang = l;
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  $$('[data-t]').forEach(el => { const v = T[l][el.dataset.t]; if (v != null) el.textContent = v; });
+  $$('.dm').forEach(el => el.placeholder = T[l].dMail); $$('.del').forEach(el => { el.title = el.ariaLabel = T[l].remove; });
+  document.title = T[l].title; update();
+}
+function adrInfo() {
+  const t = typ(), D = '@' + dom();
+  if (t === 'nova-jp') { const z = $('#zMail').value.trim(); return { adr: emailOk(z) ? loc(z) + D : '', druh: 'Nová schránka – jméno.příjmení' }; }
+  if (t === 'nova-vl') { const l = loc($('#vlLoc').value); return { adr: l ? l + D : '', druh: 'Nová schránka – vlastní tvar adresy', bad: l && !locOk(l) }; }
+  if (t === 'mig-st') { const a = $('#stAdr').value.trim().toLowerCase(); return { adr: a, druh: 'Migrace do Outlooku – stejná adresa', badMail: a && !emailOk(a) }; }
+  const l = loc($('#nvLoc').value), p = $('#nvPuv').value.trim().toLowerCase();
+  return { adr: l ? l + D : '', puv: p, druh: 'Migrace do Outlooku – nová adresa', bad: l && !locOk(l), badPuv: p && !emailOk(p) };
+}
+function build() {
+  const t = T[lang], E = [], a = adrInfo(), ty = typ();
+  if (!clean($('#zName').value)) E.push(t.eName);
+  if (!emailOk($('#zMail').value.trim())) E.push(t.eMail);
+  if (!a.adr) E.push(t.eAdr); else if (a.bad || a.badMail) E.push(t.eAdrBad);
+  if (ty === 'mig-nova') { if (!a.puv || a.badPuv) E.push(t.ePuv); else if (a.adr && a.puv === a.adr) E.push(t.eSame); }
+  if (!clean($('#nazev').value)) E.push(t.eNaz);
+  if (!clean($('#adv').value)) E.push(t.eAdv);
+  const ds = $$('.dl').map(d => ({ m: d.querySelector('.dm').value.trim().toLowerCase(), sa: d.querySelector('.dsa').checked })).filter(d => d.m);
+  if (!ds.length) E.push(t.eDel);
+  const bad = ds.filter(d => !emailOk(d.m)).map(d => d.m); if (bad.length) E.push(t.eDelBad + bad.join(', '));
+  if (a.adr && ds.some(d => d.m === a.adr)) E.push(t.eDelSelf);
+  const seen = new Set(), dd = ds.filter(d => emailOk(d.m) && !seen.has(d.m) && seen.add(d.m));
+  const L = ['=== ŽÁDOST O SDÍLENOU SCHRÁNKU ===',
+    `Žadatel: ${clean($('#zName').value)} <${$('#zMail').value.trim()}>`,
+    `Síť: ${$('#sit').value}`,
+    `Typ: ${a.druh}`,
+    ...(ty === 'mig-nova' ? [`Původní adresa: ${a.puv || ''}`] : []),
+    `Adresa schránky: ${a.adr || ''}`,
+    `Název: ${clean($('#nazev').value)}`,
+    `Majitel (Advisor ID): ${clean($('#adv').value)}`];
+  if (clean($('#pozn').value)) L.push(`Poznámka: ${clean($('#pozn').value)}`);
+  L.push('', '=== DELEGÁTI (e-mail; oprávnění) ===', ...dd.map(d => `${d.m}; ${d.sa ? 'Úplný přístup + Odesílat jako' : 'Úplný přístup'}`));
+  return { E, text: L.join('\n'), subj: t.subj + (a.adr || clean($('#nazev').value) || '…') };
+}
+function update() {
+  const ty = typ(), D = '@' + dom();
+  $('#b-jp').hidden = ty !== 'nova-jp'; $('#b-vl').hidden = ty !== 'nova-vl'; $('#b-st').hidden = ty !== 'mig-st'; $('#b-nv').hidden = ty !== 'mig-nova';
+  $$('.dom').forEach(s => s.textContent = D);
+  const z = $('#zMail').value.trim(); $('#genAdr').textContent = emailOk(z) ? loc(z) + D : T[lang].genEmpty;
+  const b = build(), er = $('#errs');
+  er.hidden = !b.E.length; er.innerHTML = b.E.length ? `<b>${esc(T[lang].errHead)}</b><ul>${b.E.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  $('#txt').textContent = b.text; $('#subj').textContent = b.subj;
+  ['cpTxt', 'mail', 'cpSubj'].forEach(id => $('#' + id).disabled = !!b.E.length);
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove(); return ok;
+  }
+}
+function flash(msg) { const o = $('#okMsg'); o.textContent = msg; clearTimeout(flash.t); flash.t = setTimeout(() => o.textContent = '', 4000); }
+document.addEventListener('input', update);
+document.addEventListener('change', e => { if (e.target.id === 'sit') { const l = e.target.value.startsWith('Sprostred') ? 'sk' : 'cs'; if (l !== lang) applyLang(l); } update(); });
+document.addEventListener('click', async e => {
+  const lb = e.target.closest('[data-lang]'); if (lb) { applyLang(lb.dataset.lang); return; }
+  if (e.target.closest('.del')) { e.target.closest('.dl').remove(); if (!$$('.dl').length) addDel(); update(); return; }
+  if (e.target.id === 'addDel') { addDel().querySelector('.dm').focus(); update(); return; }
+  const t = T[lang];
+  if (e.target.id === 'cpTo') { if (await copy(TO)) flash(t.copied); }
+  if (e.target.id === 'cpSubj') { if (await copy(build().subj)) flash(t.copied); }
+  if (e.target.id === 'cpTxt') { if (await copy(build().text)) flash(t.copied); }
+  if (e.target.id === 'mail') {
+    const b = build(); await copy(b.text);
+    const url = `mailto:${TO}?subject=${encodeURIComponent(b.subj)}&body=${encodeURIComponent(b.text)}`;
+    if (url.length > 1900) { flash(t.mailLong); location.href = `mailto:${TO}?subject=${encodeURIComponent(b.subj)}`; } else location.href = url;
+  }
+});
+addDel();
+applyLang('cs');
+</script>
+</body>
+</html>
