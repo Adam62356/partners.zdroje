@@ -89,6 +89,8 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--row);border:1px 
 .steps{margin:0 0 16px;padding-left:20px}
 footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 
+.addr .pre{border:1px solid var(--line);border-right:0;border-radius:6px 0 0 6px;background:var(--row);color:var(--mute);padding:0 4px 0 12px;display:flex;align-items:center;white-space:nowrap;font-size:15px}.addr .pre+input{border-radius:0}
+.advrow{display:flex;gap:8px}.advrow input{flex:1}.advchk{text-decoration:none;white-space:nowrap;display:flex;align-items:center}.advchk[aria-disabled=true]{opacity:.45;pointer-events:none}
 .addr{display:flex;align-items:stretch}.addr input{border-radius:6px 0 0 6px}.addr span{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0;background:var(--row);color:var(--mute);font-size:15px;white-space:nowrap}
 .gen{font:500 15px ui-monospace,Consolas,monospace;background:var(--tint);color:var(--accentD);border-radius:6px;padding:10px 12px}
 .sub2[hidden]{display:none}.sub2{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;background:var(--row)}.sub2 .f:last-child{margin-bottom:0}
@@ -123,7 +125,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
       <label><input type="radio" name="typ" value="mig-st"><span><span data-t="t3"></span><small data-t="t3h"></small></span></label>
       <label><input type="radio" name="typ" value="mig-nova"><span><span data-t="t4"></span><small data-t="t4h"></small></span></label>
     </div>
-    <div class="sub2" id="b-jp"><span class="l" data-t="genL"></span><div class="gen" id="genAdr" style="margin-top:6px"></div><span class="hint" data-t="genHint"></span></div>
+    <div class="sub2" id="b-jp"><div class="f"><label class="l" for="sfx" data-t="sfxL"></label><div class="addr"><span class="pre" id="sfxPre"></span><input type="text" id="sfx" autocomplete="off" placeholder="finance"><span class="dom"></span></div><span class="hint" data-t="sfxHint"></span></div><span class="l" data-t="genL"></span><div class="gen" id="genAdr" style="margin-top:6px"></div><span class="hint" data-t="genHint"></span></div>
     <div class="sub2" id="b-vl" hidden><div class="f"><label class="l" for="vlLoc" data-t="vlL"></label><div class="addr"><input type="text" id="vlLoc" autocomplete="off" placeholder="napr. pm.praha"><span class="dom"></span></div><span class="hint" data-t="vlHint"></span></div></div>
     <div class="sub2" id="b-st" hidden><div class="f"><label class="l" for="stAdr" data-t="stL"></label><input type="email" id="stAdr" autocomplete="off" placeholder="pm.pobocka@partners.cz"><span class="hint" data-t="stHint"></span></div></div>
     <div class="sub2" id="b-nv" hidden>
@@ -136,7 +138,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
     <h2 data-t="s3"></h2><p class="sub" data-t="s3sub"></p>
     <div class="grid">
       <div class="f"><label class="l" for="nazev" data-t="nazL"></label><input type="text" id="nazev" autocomplete="off"><span class="hint" data-t="nazHint"></span></div>
-      <div class="f"><label class="l" for="adv" data-t="advL"></label><input type="text" id="adv" autocomplete="off" inputmode="numeric" placeholder="12345"><span class="hint" data-t="advHint"></span></div>
+      <div class="f"><label class="l" for="adv" data-t="advL"></label><div class="advrow"><input type="text" id="adv" autocomplete="off" inputmode="numeric" placeholder="12345"><a class="btn advchk" id="advChk" href="#" target="_blank" rel="noopener" data-t="advChk" aria-disabled="true"></a></div><span class="hint" data-t="advHint"></span></div>
     </div>
   </section>
 
@@ -167,11 +169,11 @@ cs: {
  brand: 'Sdílené schránky', title: 'Žádost o sdílenou schránku', intro: 'Vyplňte údaje o schránce a kdo do ní má mít přístup. Na konci se vytvoří text, který zkopírujete do e-mailu a pošlete nám. Nic se nikam neodesílá ani neukládá.',
  s1: 'Kdo žádá', s1sub: 'Na tento e-mail vám pošleme potvrzení. Podle sítě se určí doména schránky.', zName: 'Jméno a příjmení', zMail: 'Pracovní e-mail', sit: 'Síť',
  s2: 'O co žádáte', s2sub: 'Vyberte jednu možnost.',
- t1: 'Nová schránka ve tvaru jméno.příjmení', t1h: 'Adresu vytvoříme z vašeho pracovního e-mailu (vše před zavináčem).',
+ t1: 'Nová schránka ve tvaru jméno.příjmení.něco', t1h: 'Adresu vytvoříme z vašeho pracovního e-mailu (vše před zavináčem) a za tečku doplníte, co potřebujete – např. jmeno.prijmeni.finance@.', sfxL: 'Co má být za jménem', sfxHint: 'Např. finance, 1.finance, finance.recepce. Jen malá písmena bez diakritiky, čísla, tečka, pomlčka.', advChk: 'Kontrola ↗', eSfx: 'co má být v adrese za jménem',
  t2: 'Nová schránka se speciálním tvarem adresy', t2h: 'Např. pm.praha@, asistent.novak@ – adresu si napíšete sami.',
  t3: 'Migrace existující nepersonální schránky do Outlooku', t3h: 'Schránka už existuje (např. pm.pobocka@) a má fungovat v Outlooku se stejnou adresou.',
  t4: 'Migrace do Outlooku s novou adresou', t4h: 'Schránku už máte, ale v Outlooku chcete jiný tvar adresy. Pošta ze staré adresy se bude přeposílat na novou.',
- genL: 'Adresa schránky bude', genHint: 'Pokud chcete jiný tvar, vyberte Nová schránka se speciálním tvarem adresy.', genEmpty: 'Vyplňte nahoře pracovní e-mail.',
+ genL: 'Adresa schránky bude', genHint: 'Pokud chcete úplně jiný tvar, vyberte Nová schránka se speciálním tvarem adresy.', genEmpty: 'Vyplňte nahoře pracovní e-mail.',
  vlL: 'Požadovaná adresa', vlHint: 'Jen malá písmena bez diakritiky, čísla, tečka, pomlčka.',
  stL: 'Adresa existující schránky', stHint: 'Adresa zůstane stejná, jen ji převedeme do Outlooku.',
  nvPuvL: 'Současná (původní) adresa', nvNovL: 'Nová adresa v Outlooku', nvHint: 'Na starou adresu se bude pošta dál přeposílat na novou.',
@@ -189,7 +191,7 @@ sk: {
  brand: 'Zdieľané schránky', title: 'Žiadosť o zdieľanú schránku', intro: 'Vyplňte údaje o schránke a kto do nej má mať prístup. Na konci sa vytvorí text, ktorý skopírujete do e-mailu a pošlete nám. Nič sa nikam neodosiela ani neukladá.',
  s1: 'Kto žiada', s1sub: 'Na tento e-mail vám pošleme potvrdenie. Podľa siete sa určí doména schránky.', zName: 'Meno a priezvisko', zMail: 'Pracovný e-mail', sit: 'Sieť',
  s2: 'O čo žiadate', s2sub: 'Vyberte jednu možnosť.',
- t1: 'Nová schránka v tvare meno.priezvisko', t1h: 'Adresu vytvoríme z vášho pracovného e-mailu (všetko pred zavináčom).',
+ t1: 'Nová schránka v tvare meno.priezvisko.niečo', t1h: 'Adresu vytvoríme z vášho pracovného e-mailu (všetko pred zavináčom) a za bodku doplníte, čo potrebujete – napr. meno.priezvisko.finance@.', sfxL: 'Čo má byť za menom', sfxHint: 'Napr. finance, 1.finance, finance.recepce. Len malé písmená bez diakritiky, čísla, bodka, pomlčka.', advChk: 'Kontrola ↗', eSfx: 'čo má byť v adrese za menom',
  t2: 'Nová schránka so špeciálnym tvarom adresy', t2h: 'Napr. pm.bratislava@, asistent.novak@ – adresu si napíšete sami.',
  t3: 'Migrácia existujúcej nepersonálnej schránky do Outlooku', t3h: 'Schránka už existuje (napr. pm.pobocka@) a má fungovať v Outlooku s rovnakou adresou.',
  t4: 'Migrácia do Outlooku s novou adresou', t4h: 'Schránku už máte, ale v Outlooku chcete iný tvar adresy. Pošta zo starej adresy sa bude preposielať na novú.',
@@ -234,7 +236,7 @@ function applyLang(l) {
 }
 function adrInfo() {
   const t = typ(), D = '@' + dom();
-  if (t === 'nova-jp') { const z = $('#zMail').value.trim(); return { adr: emailOk(z) ? loc(z) + D : '', druh: 'Nová schránka – jméno.příjmení' }; }
+  if (t === 'nova-jp') { const z = $('#zMail').value.trim(), x = loc($('#sfx').value).replace(/^\.+|\.+$/g, ''); return { adr: emailOk(z) && x ? loc(z) + '.' + x + D : '', druh: 'Nová schránka – jméno.příjmení.' + (x || '…'), bad: x && !locOk(x), noSfx: emailOk(z) && !x }; }
   if (t === 'nova-vl') { const l = loc($('#vlLoc').value); return { adr: l ? l + D : '', druh: 'Nová schránka – vlastní tvar adresy', bad: l && !locOk(l) }; }
   if (t === 'mig-st') { const a = $('#stAdr').value.trim().toLowerCase(); return { adr: a, druh: 'Migrace do Outlooku – stejná adresa', badMail: a && !emailOk(a) }; }
   const l = loc($('#nvLoc').value), p = $('#nvPuv').value.trim().toLowerCase();
@@ -244,7 +246,7 @@ function build() {
   const t = T[lang], E = [], a = adrInfo(), ty = typ();
   if (!clean($('#zName').value)) E.push(t.eName);
   if (!emailOk($('#zMail').value.trim())) E.push(t.eMail);
-  if (!a.adr) E.push(t.eAdr); else if (a.bad || a.badMail) E.push(t.eAdrBad);
+  if (a.noSfx) E.push(t.eSfx); else if (!a.adr) E.push(t.eAdr); else if (a.bad || a.badMail) E.push(t.eAdrBad);
   if (ty === 'mig-nova') { if (!a.puv || a.badPuv) E.push(t.ePuv); else if (a.adr && a.puv === a.adr) E.push(t.eSame); }
   if (!clean($('#nazev').value)) E.push(t.eNaz);
   if (!clean($('#adv').value)) E.push(t.eAdv);
@@ -269,7 +271,9 @@ function update() {
   const ty = typ(), D = '@' + dom();
   $('#b-jp').hidden = ty !== 'nova-jp'; $('#b-vl').hidden = ty !== 'nova-vl'; $('#b-st').hidden = ty !== 'mig-st'; $('#b-nv').hidden = ty !== 'mig-nova';
   $$('.dom').forEach(s => s.textContent = D);
-  const z = $('#zMail').value.trim(); $('#genAdr').textContent = emailOk(z) ? loc(z) + D : T[lang].genEmpty;
+  const z = $('#zMail').value.trim(), x = loc($('#sfx').value).replace(/^\.+|\.+$/g, ''); $('#sfxPre').textContent = (lang === 'sk' ? 'meno.priezvisko' : 'jmeno.prijmeni') + '.';
+  $('#genAdr').textContent = emailOk(z) ? loc(z) + '.' + (x || '…') + D : T[lang].genEmpty;
+  const id = clean($('#adv').value), ac = $('#advChk'); ac.href = id ? `https://orfeus.${dom()}/advisors/${encodeURIComponent(id)}` : '#'; ac.setAttribute('aria-disabled', String(!id));
   const b = build(), er = $('#errs');
   er.hidden = !b.E.length; er.innerHTML = b.E.length ? `<b>${esc(T[lang].errHead)}</b><ul>${b.E.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   $('#txt').textContent = b.text; $('#subj').textContent = b.subj;
