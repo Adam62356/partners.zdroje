@@ -26,6 +26,8 @@ header p{margin:0;color:var(--mute);max-width:620px;font-size:15px}
 .card>.sub{color:var(--mute);font-size:14px;margin:0 0 18px}
 
 .welcome p{margin:0 0 12px;font-size:16px}.welcome p:last-child{margin:0}.welcome b{font-weight:600}
+.first{display:flex;gap:12px;align-items:center;background:#fff4d6;border:2px solid #f0b429;border-radius:8px;padding:14px 18px;margin:0 0 16px;font-size:18px;color:var(--ink)}.first b{font-weight:700}
+.sig{border-top:1px solid var(--line);padding-top:12px;color:var(--mute);font-size:15px}.sig b{color:var(--ink)}
 .warn{border-left:3px solid var(--red);background:#fdf1f1;border-radius:6px;padding:12px 16px}
 .warn b{color:#b3141c}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -39,12 +41,14 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 <body>
 <div class="top"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:30px;height:30px"><rect x="4" y="5" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 12h12M10 17h12M10 22h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Formuláře pro žádosti</span></div></div>
 <main class="wrap">
-  <header><div><h1>Vítejte v tomto dočasném nástroji</h1><p>Formuláře podpory Orfea pro žádosti o zasedačky a sdílené schránky.</p></div></header>
+  <header><div><h1>Vítejte!</h1></div></header>
+  <p class="first" role="note"><span aria-hidden="true">👋</span> <span>Pokud jste tu <b>poprvé</b>, přečtěte si prosím <b>následující text</b>.</span></p>
   <section class="card welcome" aria-label="Důležité informace">
     <p>Nástroj jsme vytvořili na <b>supportu Orfea</b>, abychom <b>rychleji vyřizovali vaše požadavky</b> a předešli <b>chybám při výměně informací</b>.</p>
     <p>Jak můžete vidět, nástroj <b>neběží v prostředí Partners, ale v mém osobním prostředí</b>. <b>Údaje se nikam neukládají</b> – vyplněný text je proto potřeba <b>vždy zkopírovat a poslat v e-mailovém vlákně</b>.</p>
     <p class="warn">Berte tento nástroj jako <b>dočasné řešení</b> a buďte vždy <b>obezřetní vůči URL adresám, které nejsou ve tvaru partners.cz</b>.</p>
-    <p>Klidně nás kontaktujte přímo na <a href="mailto:office365@partners.cz"><b>office365@partners.cz</b></a>.</p>
+    <p>Odkaz jste sice pravděpodobně dostali <b>od nás e-mailem</b> nebo ho našli <b>na wiki</b>. Pokud si ale chcete <b>ověřit, že je tato stránka bezpečná</b>, a ještě jsme spolu nebyli v kontaktu, <b>napište nám prosím</b> na <a href="mailto:office365@partners.cz"><b>office365@partners.cz</b></a>. Klidně nás tam kontaktujte i s čímkoli dalším.</p>
+    <p class="sig">Za support tým projektu Orfeus<br><b>Adam Hančák</b> · <a href="mailto:adam.hancak@partners.cz">adam.hancak@partners.cz</a> · <a href="https://www.linkedin.com/in/adamhancak" target="_blank" rel="noopener">LinkedIn</a></p>
   </section>
   <h2 style="font-size:20px;font-weight:500;margin:26px 0 12px">Formuláře</h2>
   <nav class="tiles" aria-label="Formuláře">
