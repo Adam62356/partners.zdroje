@@ -110,6 +110,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 .olnote{padding:12px 20px 16px;font-size:13px;color:var(--mute)}.olnote b{color:var(--ink);font-weight:500}
 @media (max-width:560px){.room{grid-template-columns:1fr 1fr 44px;grid-template-areas:'n n x' 't k k' 'h h h'}h1{font-size:22px}.top{padding:0 16px}}
 .wikib{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:0 0 18px;font-size:15px}.wikib a{color:var(--accentD);font-weight:600}.home{color:var(--accent);text-decoration:none;font-size:14px;font-weight:500;margin-right:12px}.home:hover{text-decoration:underline}
+.lic{display:block;margin-top:6px;font-size:13px;color:#8a5a00;background:#fff4d6;border-radius:4px;padding:6px 10px}.lic b{font-weight:600}
 </style>
 </head>
 <body>
@@ -146,7 +147,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 
   <section class="card">
     <h2 data-t="s4"></h2><p class="sub" data-t="s4sub"></p>
-    <div class="f"><label class="l" for="spravci" data-t="spravci"></label><textarea id="spravci" placeholder="jmeno.prijmeni@partners.cz"></textarea><span class="hint" data-t="spravciHint"></span></div>
+    <div class="f"><label class="l" for="spravci" data-t="spravci"></label><textarea id="spravci" placeholder="jmeno.prijmeni@partners.cz"></textarea><span class="hint" data-t="spravciHint"></span><span class="lic" data-th="lic"></span></div>
     <div class="f"><span class="l" style="font-size:14px;font-weight:600" data-t="schval"></span>
       <div class="radio">
         <label><input type="radio" name="schval" value="auto" checked><span><span data-t="auto"></span><small data-t="autoHint"></small></span></label>
@@ -199,6 +200,7 @@ const OBCE_RAW = "Abertamy|Karlovy Vary|CZ\nAdamov|Blansko|CZ\nAdamov|Kutná Hor
 const TO = 'office365@partners.cz';
 const T = {
 cs: {
+ lic: 'Každý uvedený uživatel musí mít <b>platnou licenci</b> – uveďte e-mail, na který má licenci zakoupenou.',
  home: '← Rozcestník', wikiInfo: 'Informace k tomuto tématu najdete na wiki:', wikiLink: 'Kalendář – rezervace místností',
  title: 'Žádost o zasedací místnosti', intro: 'Vyplňte údaje o pobočce a místnostech. Na konci se vytvoří text, který zkopírujete do e-mailu a pošlete nám. Nic se nikam neodesílá ani neukládá.',
  s1: 'Kdo žádá', s1sub: 'Na tento e-mail vám pošleme potvrzení.', zName: 'Jméno a příjmení', zMail: 'Pracovní e-mail',
@@ -225,6 +227,7 @@ cs: {
  olNote1: 'Ve skutečném Outlooku se nové místnosti objeví až do 72 hodin po nastavení.', olNoteMe: 'Vaše budova', olManual: 'Rezervace se potvrdí až po schválení správcem.', olAuto: 'Volný termín se potvrdí hned.', olMax: 'Nejdelší schůzka: {h} h.', olKonf: 'Místnost přijme i rezervaci v čase, kdy už je obsazená.'
 },
 sk: {
+ lic: 'Každý uvedený používateľ musí mať <b>platnú licenciu</b> – uveďte e-mail, na ktorý má licenciu kúpenú.',
  home: '← Rozcestník', wikiInfo: 'Informácie k tejto téme nájdete na wiki:', wikiLink: 'Kalendár – rezervácie miestností',
  title: 'Žiadosť o zasadacie miestnosti', intro: 'Vyplňte údaje o pobočke a miestnostiach. Na konci sa vytvorí text, ktorý skopírujete do e-mailu a pošlete nám. Nič sa nikam neodosiela ani neukladá.',
  s1: 'Kto žiada', s1sub: 'Na tento e-mail vám pošleme potvrdenie.', zName: 'Meno a priezvisko', zMail: 'Pracovný e-mail',
@@ -269,7 +272,7 @@ function addRoom(name = '', kap = '') {
     <div class="ovw"><label class="chk"><input type="checkbox" class="ro" aria-controls="${id}p"><span data-t="ovChk">${T[lang].ovChk}</span></label>
       <div class="ovp" id="${id}p" hidden>
         <p class="same" data-ovinfo></p>
-        <div class="f"><label class="l" for="${id}s" data-t="ovSpr">${T[lang].ovSpr}</label><textarea id="${id}s" class="rsp" placeholder="jmeno.prijmeni@partners.cz"></textarea><span class="hint" data-t="ovSprHint">${T[lang].ovSprHint}</span></div>
+        <div class="f"><label class="l" for="${id}s" data-t="ovSpr">${T[lang].ovSpr}</label><textarea id="${id}s" class="rsp" placeholder="jmeno.prijmeni@partners.cz"></textarea><span class="lic" data-th="lic">${T[lang].lic}</span><span class="hint" data-t="ovSprHint">${T[lang].ovSprHint}</span></div>
         <div class="f"><span class="l" style="font-size:14px;font-weight:600" data-t="schval">${T[lang].schval}</span>
           <div class="radio"><label><input type="radio" name="${id}c" value="auto"><span data-t="auto">${T[lang].auto}</span></label><label><input type="radio" name="${id}c" value="rucne"><span data-t="rucne">${T[lang].rucne}</span></label></div></div>
         <div class="f" style="max-width:320px"><label class="l" for="${id}h" data-t="maxh">${T[lang].maxh}</label><input type="number" id="${id}h" class="rmh" min="1" max="1440" inputmode="numeric" placeholder="72"></div>
@@ -282,6 +285,7 @@ function applyLang(l) {
   lang = l; document.documentElement.lang = l;
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   $$('[data-t]').forEach(el => { const v = T[l][el.dataset.t]; if (v != null) el.textContent = v; });
+  $$('[data-th]').forEach(el => { const v = T[l][el.dataset.th]; if (v != null) el.innerHTML = v; });
   $('#ulice').placeholder = l === 'sk' ? 'Ulica 12' : 'Ulice 12';
   $$('.rk').forEach(el => el.placeholder = T[l].kapPh); $$('.del').forEach(el => { el.title = el.ariaLabel = T[l].remove; });
   document.title = T[l].title; update();

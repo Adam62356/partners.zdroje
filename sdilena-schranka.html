@@ -100,6 +100,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 .info{background:var(--tint);border-radius:6px;padding:12px 14px;font-size:14px}.info a{color:var(--accentD);font-weight:500}
 @media (max-width:560px){.dl{grid-template-columns:1fr 44px}.dl .chk{grid-column:1}h1{font-size:22px}.top{padding:0 16px}}
 .wikib{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:0 0 18px;font-size:15px}.wikib a{color:var(--accentD);font-weight:600}.home{color:var(--accent);text-decoration:none;font-size:14px;font-weight:500;margin-right:12px}.home:hover{text-decoration:underline}
+.lic{display:block;margin-top:6px;font-size:13px;color:#8a5a00;background:#fff4d6;border-radius:4px;padding:6px 10px}.lic b{font-weight:600}
 </style>
 </head>
 <body>
@@ -144,6 +145,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 
   <section class="card">
     <h2 data-t="s4"></h2><p class="sub" data-t="s4sub"></p>
+    <p class="lic" data-th="lic" style="margin:0 0 12px"></p>
     <div id="dels"></div>
     <button type="button" class="btn" id="addDel" data-t="addDel"></button>
     <p class="info" style="margin:14px 0 0"><span data-t="faInfo"></span> <a href="https://wiki.partners.cz/cs/wiki/e-mail-jak-otevrit-schranku-delegata-sdilenou-schranku" target="_blank" rel="noopener" data-t="wiki"></a></p>
@@ -165,6 +167,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
 const TO = 'office365@partners.cz';
 const T = {
 cs: {
+ lic: 'Každý uvedený uživatel musí mít <b>platnou licenci</b> – uveďte e-mail, na který má licenci zakoupenou.',
  home: '← Rozcestník', wikiInfo: 'Informace k tomuto tématu najdete na wiki:', wikiLink: 'E-mail – jak otevřít schránku delegáta / sdílenou schránku',
  brand: 'Sdílené schránky', title: 'Žádost o sdílenou schránku', intro: 'Vyplňte údaje o schránce a kdo do ní má mít přístup. Na konci se vytvoří text, který zkopírujete do e-mailu a pošlete nám. Nic se nikam neodesílá ani neukládá.',
  s1: 'Kdo žádá', s1sub: 'Na tento e-mail vám pošleme potvrzení. Podle sítě se určí doména schránky.', zName: 'Jméno a příjmení', zMail: 'Pracovní e-mail', sit: 'Síť',
@@ -187,6 +190,7 @@ cs: {
  subj: 'Žádost o sdílenou schránku – ', foot: 'Formulář nic neukládá ani neodesílá – vše zůstává jen ve vašem prohlížeči, dokud text sami nepošlete e-mailem.'
 },
 sk: {
+ lic: 'Každý uvedený používateľ musí mať <b>platnú licenciu</b> – uveďte e-mail, na ktorý má licenciu kúpenú.',
  home: '← Rozcestník', wikiInfo: 'Informácie k tejto téme nájdete na wiki:', wikiLink: 'E-mail – ako otvoriť schránku delegáta / zdieľanú schránku',
  brand: 'Zdieľané schránky', title: 'Žiadosť o zdieľanú schránku', intro: 'Vyplňte údaje o schránke a kto do nej má mať prístup. Na konci sa vytvorí text, ktorý skopírujete do e-mailu a pošlete nám. Nič sa nikam neodosiela ani neukladá.',
  s1: 'Kto žiada', s1sub: 'Na tento e-mail vám pošleme potvrdenie. Podľa siete sa určí doména schránky.', zName: 'Meno a priezvisko', zMail: 'Pracovný e-mail', sit: 'Sieť',
@@ -231,6 +235,7 @@ function applyLang(l) {
   lang = l; document.documentElement.lang = l;
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   $$('[data-t]').forEach(el => { const v = T[l][el.dataset.t]; if (v != null) el.textContent = v; });
+  $$('[data-th]').forEach(el => { const v = T[l][el.dataset.th]; if (v != null) el.innerHTML = v; });
   $$('.dm').forEach(el => el.placeholder = T[l].dMail); $$('.del').forEach(el => { el.title = el.ariaLabel = T[l].remove; });
   document.title = T[l].title; update();
 }
